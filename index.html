@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3 Generative AI Leader (GAIL) Practice Portal</title>
+  <meta
+    name="description"
+    content="Free interactive study portal for the Google Cloud Generative AI Leader (GAIL) certification: 130 scenario-based practice questions, 55-question timed mock exam simulator, 5-module study notes, revision cheat sheet, exam traps, and GenAI glossary."
+  />
+  <meta
+    name="keywords"
+    content="Google Cloud Generative AI Leader, GAIL certification, GenAI Leader practice exam, Google Generative AI Leader mock test, Generative AI Leader study guide, Vertex AI, Gemini, RAG, Responsible AI, Google Cloud AI certification prep"
+  />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="D3 Generative AI Leader (GAIL) Practice Portal" />
+  <meta property="og:title" content="D3 Generative AI Leader (GAIL) Practice Portal" />
+  <meta
+    property="og:description"
+    content="Interactive study guide, 130 scenario-based practice questions, and timed 55-question mock exam simulator for the Google Cloud Generative AI Leader (GAIL) certification."
+  />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="D3 Generative AI Leader (GAIL) Practice Portal" />
+  <meta
+    name="twitter:description"
+    content="Prepare for the Google Cloud Generative AI Leader (GAIL) certification with 130 practice questions, timed mock exams, study notes, and exam trap guides."
+  />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "D3 Generative AI Leader (GAIL) Practice Portal",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "description": "Independent interactive study portal and mock exam simulator for the Google Cloud Generative AI Leader (GAIL) certification.",
+      "keywords": "Google Cloud Generative AI Leader, GAIL, GenAI Leader Practice Exam, Mock Test, Study Guide"
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('gail_font_theme') || 'neo-brutalist';
+        document.documentElement.classList.add('font-theme-' + theme);
+        if (localStorage.getItem('gail_color_theme') === 'dark') {
+          document.documentElement.classList.add('theme-dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body class="bg-zinc-50 text-zinc-900 min-h-screen antialiased selection:bg-zinc-900 selection:text-white">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

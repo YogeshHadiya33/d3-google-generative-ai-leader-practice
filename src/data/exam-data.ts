@@ -1,0 +1,4193 @@
+// Core exam structure and content data
+
+export const EXAM_SECTIONS = [
+  {
+    id: "fundamentals",
+    title: "Fundamentals of GenAI",
+    weight: 30,
+    description: "Core concepts, architectures, and foundational knowledge",
+    topics: [
+      {
+        id: "introduction",
+        title: "Introduction",
+        studyQA: [
+          {
+            question: "What is the main goal of the Google Cloud GenAI Leader certification?",
+            answer: "The main goal of the Google Cloud GenAI Leader certification is to validate a candidate's ability to understand, evaluate, and lead the adoption of generative AI solutions on Google Cloud, focusing on responsible, secure, and effective use of GenAI technologies in business scenarios.",
+          },
+          {
+            question: "What types of questions and competencies does the GenAI Leader exam primarily assess?",
+            answer: "The GenAI Leader exam primarily assesses conceptual understanding, scenario-based decision making, and the ability to select appropriate Google Cloud GenAI products and practices. It focuses on responsible AI, security, business value, and solution design rather than technical implementation details.",
+          }
+        ]
+      },
+      {
+        id: "llm-basics",
+        title: "Large Language Model Fundamentals",
+        studyQA: [
+          {
+            question: "What is Artificial Intelligence (AI) in general terms?",
+            answer: "Artificial Intelligence (AI) refers to systems or machines that mimic human intelligence to perform tasks and can iteratively improve themselves based on the information they collect. AI encompasses a wide range of technologies, including rule-based systems, machine learning, and deep learning.",
+          },
+          {
+            question: "What is the main difference between traditional AI and Generative AI?",
+            answer: "Traditional AI focuses on recognizing patterns and making predictions or classifications based on existing data, while Generative AI creates new content such as text, images, or code by learning from large datasets. Generative AI models, like LLMs, can generate novel outputs rather than just analyze or classify data.",
+          },
+          {
+            question: "What is Natural Language Processing (NLP) and why is it fundamental for LLMs?",
+            answer: "Natural Language Processing (NLP) is a field of AI focused on enabling machines to understand, interpret, and generate human language. NLP is fundamental for LLMs because it allows them to process and generate text in a way that is meaningful and contextually appropriate for users.",
+          },
+          {
+            question: "What is the difference between supervised and unsupervised learning?",
+            answer: "Supervised learning uses labeled data to train models to predict outcomes, while unsupervised learning finds patterns or groupings in data without explicit labels. Supervised learning is common for classification and regression, whereas unsupervised is used for clustering and dimensionality reduction.",
+          },
+          {
+            question: "What is a machine learning model?",
+            answer: "A machine learning model is a mathematical representation trained on data to recognize patterns and make predictions or decisions without being explicitly programmed for each task.",
+          },
+          {
+            question: "What is a feature in an ML model?",
+            answer: "A feature is an individual measurable property or characteristic used as input to a machine learning model. Features are critical for the model to learn and make accurate predictions.",
+          },
+          {
+            question: "What does inference mean in an ML or LLM context?",
+            answer: "Inference is the process of using a trained model to make predictions or generate outputs based on new, unseen data. In LLMs, inference refers to generating text or answers from a prompt.",
+          },
+          {
+            question: "What is a foundation model and why is it fundamental to GenAI?",
+            answer: "A foundation model is a large, pre-trained model that serves as a base for a wide range of downstream tasks. It is fundamental to GenAI because it provides general capabilities that can be adapted to specific applications through fine-tuning or prompting.",
+          },
+          {
+            question: "What is a Large Language Model and what is it trained on?",
+            answer: "A Large Language Model (LLM) is a machine learning model trained on vast amounts of textual data to learn linguistic patterns, semantic relationships, and syntax. LLMs are designed to understand and generate natural language, adapting to multiple tasks without domain-specific training.",
+          },
+          {
+            question: "What do tokens represent and why is token capacity important?",
+            answer: "Tokens are the minimal units of text (words, subwords, or characters) processed by the model. Token capacity defines the maximum amount of text the model can handle in input and output; exceeding this limit leads to context loss or generation errors.",
+          },
+          {
+            question: "What is prompt tuning and how does it differ from fine-tuning?",
+            answer: "Prompt tuning involves optimizing the input prompts to guide the model's output, while fine-tuning adjusts the model's internal parameters using additional training data. Prompt tuning is less resource-intensive and does not require retraining the model.",
+          }
+        ],
+        concepts: [
+          "Transformer architecture basics",
+          "Tokens and tokenization",
+          "Context windows and limitations",
+          "Temperature and sampling parameters",
+          "Pre-training vs fine-tuning",
+          "Embeddings and vector representations",
+        ],
+        examFocus:
+          "Understand conceptual distinctions, not implementation details. Exam tests whether you know WHEN to use concepts, not HOW they work internally.",
+        traps: [
+          "Confusing pre-training with fine-tuning scope",
+          "Assuming larger context = always better",
+          "Mixing up temperature effects on output",
+        ],
+      },
+      {
+        id: "gemini-vs-gemma",
+        title: "Gemini vs Gemma",
+        studyQA: [
+          {
+            question: "What is the main difference between Gemini and Gemma?",
+            answer: "Gemini is a proprietary, managed model accessible via API on Google Cloud, ideal for ready-to-use, scalable solutions. Gemma is open-weight, allows self-hosting and customization, but requires infrastructure management and attention to compliance and licensing.",
+          }
+        ],
+        concepts: [
+          "Gemini: Proprietary, API-accessed, managed by Google",
+          "Gemma: Open weights, self-hosted, customizable",
+          "Gemini Nano: Edge deployment for devices",
+          "Imagen: Text-to-image generation",
+          "Veo: Video generation",
+          "Use case alignment: control vs convenience",
+          "Cost implications of each approach",
+        ],
+        examFocus:
+          "Critical distinction. Exam frequently tests scenarios where choosing Gemini vs Gemma matters based on control, cost, compliance.",
+        traps: [
+          'Assuming Gemma is just "smaller Gemini"',
+          "Forgetting Gemma requires infrastructure management",
+          "Ignoring licensing and compliance requirements",
+          "Confusing Gemini Nano (edge) with Gemma (open-weight)",
+        ],
+      },
+      {
+        id: "prompting-techniques",
+        title: "Prompting Techniques",
+        studyQA: [
+          {
+            question: "What is zero-shot prompting?",
+            answer: "Zero-shot prompting is a technique where the model is given a task without any example. It is suitable for simple tasks where the model can generalize from its pre-training.",
+          },
+          {
+            question: "What is few-shot prompting and when is it preferable?",
+            answer: "Few-shot prompting involves providing the model with a few examples to guide its output. It is preferable when you need consistent formatting or when the task is ambiguous without context.",
+          },
+          {
+            question: "What is chaining and why is it useful in complex workflows?",
+            answer: "Chaining refers to the sequential use of multiple prompts, where the output of one prompt becomes the input for the next. This is useful for decomposing complex tasks into manageable steps.",
+          },
+          {
+            question: "What is Chain of Thought prompting and when should it be used?",
+            answer: "Chain of Thought prompting encourages the model to reason step-by-step, making it suitable for tasks that require logical reasoning or multi-step problem solving.",
+          }
+        ],
+        concepts: [
+          "Zero-shot: No examples provided",
+          "One-shot: Single example provided",
+          "Few-shot: Multiple examples provided",
+          "Chain-of-thought: Step-by-step reasoning",
+          "Role prompting: Assigning persona to model",
+          "Prompt chaining: Sequential prompts building on each other",
+          "ReAct framework: Reasoning + Action",
+          "System instructions vs user prompts",
+        ],
+        examFocus:
+          "Know when to apply each technique. Zero-shot for simple tasks, few-shot for format consistency, chain-of-thought for reasoning tasks.",
+        traps: [
+          "Overusing few-shot when zero-shot suffices",
+          "Confusing chain-of-thought with few-shot",
+          "Not recognizing when examples hurt performance",
+          "Confusing ReAct framework with React.js",
+        ],
+      },
+      {
+        id: "model-limitations",
+        title: "Model Limitations",
+        studyQA: [
+          {
+            question: "What are the core technical limitations inherent to foundation models?",
+            answer: "Key limitations include: 1) Hallucinations (generating plausible but ungrounded untruths), 2) Knowledge cutoffs (no awareness of events after training completion), 3) Context window saturation (performance degradation over extreme prompt lengths), 4) Lack of deterministic mathematical computation without tool execution, and 5) Susceptibility to adversarial prompt injection.",
+          },
+          {
+            question: "How can enterprise architects best mitigate the limitation of model hallucinations?",
+            answer: "Architects mitigate hallucinations by grounding model responses using Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) / RAG with authoritative enterprise documents, setting low temperature sampling (0.0 - 0.2), enabling Google Search grounding for real-time validation, and utilizing automated evaluation pipelines.",
+          }
+        ],
+        concepts: [
+          "Hallucinations: Generating false but plausible information",
+          "Knowledge cutoff: Temporal limits of training data",
+          "Data bias: Prejudices from training data",
+          "Edge cases: Rare scenarios causing errors",
+          "Fairness: Ensuring equitable treatment of users",
+        ],
+        examFocus:
+          "Understand limitations to know when AI is NOT the right solution. Exam tests awareness of risks.",
+        traps: [
+          "Thinking hallucinations can be fully eliminated",
+          "Ignoring bias when it seems 'minor'",
+          "Assuming more data always fixes fairness issues",
+        ],
+      },
+    ],
+  },
+  {
+    id: "google-cloud-offerings",
+    title: "Google Cloud GenAI Offerings",
+    weight: 35,
+    description: "Products, services, and when to use each",
+    topics: [
+      {
+        id: "overview",
+        title: "Overview",
+        studyQA: [
+          {
+            question: "What is Model Garden in Vertex AI (Gemini Enterprise Agent Platform)?",
+            answer: "Model Garden is a curated collection of Google and third-party AI models available in Vertex AI (Gemini Enterprise Agent Platform), allowing users to discover, evaluate, and deploy models for various use cases without building from scratch.",
+          },
+          {
+            question: "What is Google Agentspace?",
+            answer: "Google Agentspace is a centralized platform for managing and deploying AI agents that interact with enterprise data and systems, enabling employees to access information and automate tasks securely.",
+          },
+          {
+            question: "What is NotebookLM and what is it designed for?",
+            answer: "NotebookLM is an AI-first notebook that grounds responses in your uploaded documents, designed for research, summarization, and finding connections in your materials.",
+          },
+          {
+            question: "How does Gemini integrate with Google Workspace?",
+            answer: "Gemini integrates with Google Workspace by providing AI-powered features such as smart compose, summarization, and content generation across Gmail, Docs, Sheets, and other Workspace apps.",
+          },
+          {
+            question: "What is the difference between standard Gemini and a Custom Gem in Google Workspace?",
+            answer: "Standard Gemini provides general AI features, while a Custom Gem is tailored to specific workflows or domains, allowing organizations to extend Gemini's capabilities for unique requirements.",
+          },
+          {
+            question: "How does Google Vids use GenAI?",
+            answer: "Google Vids leverages GenAI to help users create, edit, and enhance videos by generating scripts, scenes, and visual content based on user input.",
+          }
+        ]
+      },
+      {
+        id: "models",
+        title: "Models",
+        studyQA: [
+          {
+            question: "What is Model Garden in Vertex AI (Gemini Enterprise Agent Platform)?",
+            answer: "Model Garden is a curated collection of Google and third-party AI models available in Vertex AI (Gemini Enterprise Agent Platform), allowing users to discover, evaluate, and deploy models for various use cases without building from scratch.",
+          },
+          {
+            question: "What is the main difference between Gemini and Gemma?",
+            answer: "Gemini is a proprietary, managed model accessible via API on Google Cloud, ideal for ready-to-use, scalable solutions. Gemma is open-weight, allows self-hosting and customization, but requires infrastructure management and attention to compliance and licensing.",
+          },
+          {
+            question: "What is the difference between Imagen and Veo?",
+            answer: "Imagen is a text-to-image generation model, while Veo is designed for text-to-video generation. Imagen creates photorealistic images from text, Veo generates videos from text or other inputs.",
+          },
+          {
+            question: "What does it mean for a Google model to be multimodal?",
+            answer: "A multimodal model can process and generate multiple types of data, such as text, images, audio, and video, enabling more flexible and comprehensive AI applications.",
+          }
+        ],
+        concepts: [],
+        examFocus: "Know the differences between model types and when to use each. Exam tests model selection for specific tasks.",
+        traps: [],
+      },
+      {
+        id: "engagement-suite",
+                          title: "Engagement Suite",
+                          studyQA: [
+                            {
+                              question: "What is Agent Assist and in what context is it used?",
+                              answer: "Agent Assist is a Google Cloud solution that provides real-time support to contact center agents by suggesting responses, summarizing conversations, and surfacing relevant knowledge, improving efficiency and customer experience.",
+                            },
+                            {
+                              question: "How is GenAI used for summarization in contact centers?",
+                              answer: "GenAI is used to automatically summarize customer interactions, providing agents with concise overviews of conversations, which helps in faster resolution and better customer service.",
+                            },
+                            {
+                              question: "What is Knowledge Assist and what value does it bring to agents?",
+                              answer: "Knowledge Assist surfaces relevant articles and information from knowledge bases in real time, enabling agents to quickly find accurate answers and improve first-contact resolution.",
+                            },
+                            {
+                              question: "What is Smart Reply and what problem does it solve?",
+                              answer: "Smart Reply suggests contextually appropriate responses to agents during customer interactions, reducing response time and improving consistency.",
+                            },
+                            {
+                              question: "What are conversational agents?",
+                              answer: "Conversational agents are AI systems designed to interact with users in natural language, handling tasks such as answering questions, providing recommendations, or completing transactions.",
+                            },
+                            {
+                              question: "What is the purpose of the conversational agents simulator?",
+                              answer: "The simulator allows developers to test and refine conversational agent behavior in a controlled environment before deploying to production.",
+                            },
+                            {
+                              question: "What is Conversational Insights and what type of insights does it provide?",
+                              answer: "Conversational Insights analyzes interactions to provide actionable data on customer sentiment, agent performance, and conversation trends, supporting continuous improvement.",
+                            },
+                            {
+                              question: "What is Google Cloud Contact Center as a Service (CCaaS)?",
+                              answer: "Google Cloud CCaaS is a cloud-based platform that unifies communication channels and integrates AI-powered tools to enhance customer support operations at scale.",
+                            }
+                          ],
+                          concepts: [],
+                          examFocus: "Understand the components and value of the Engagement Suite. Exam tests ability to select the right tool for contact center scenarios.",
+                          traps: [],
+                        },
+                        {
+                          id: "agentspace",
+                          title: "Agentspace",
+                          studyQA: [
+                            {
+                              question: "What is Google Agentspace?",
+                              answer: "Google Agentspace is a centralized platform for managing and deploying AI agents that interact with enterprise data and systems, enabling employees to access information and automate tasks securely.",
+                            },
+                            {
+                              question: "What is NotebookLM and what is it designed for?",
+                              answer: "NotebookLM is an AI-first notebook that grounds responses in your uploaded documents, designed for research, summarization, and finding connections in your materials.",
+                            },
+                            {
+                              question: "When is it most effective to use NotebookLM?",
+                              answer: "NotebookLM is most effective when you need to analyze, summarize, and connect information across multiple documents, such as for research or report preparation.",
+                            }
+                          ],
+                          concepts: [],
+                          examFocus: "Know the use cases for Agentspace and NotebookLM. Exam tests ability to select the right tool for document and knowledge management.",
+                          traps: [],
+                        },
+                        {
+                          id: "gemini-workspace",
+                          title: "Gemini with Google Workspace",
+                          studyQA: [
+                            {
+                              question: "How does Gemini integrate with Google Workspace?",
+                              answer: "Gemini integrates with Google Workspace by providing AI-powered features such as smart compose, summarization, and content generation across Gmail, Docs, Sheets, and other Workspace apps.",
+                            },
+                            {
+                              question: "What are Gemini Gems?",
+                              answer: "Gemini Gems are custom AI-powered workflows or assistants built within Google Workspace to automate tasks, answer questions, or provide recommendations tailored to specific business needs.",
+                            },
+                            {
+                              question: "What is the difference between standard Gemini and a Custom Gem in Google Workspace?",
+                              answer: "Standard Gemini provides general AI features, while a Custom Gem is tailored to specific workflows or domains, allowing organizations to extend Gemini's capabilities for unique requirements.",
+                            },
+                            {
+                              question: "How does Google Vids use GenAI?",
+                              answer: "Google Vids leverages GenAI to help users create, edit, and enhance videos by generating scripts, scenes, and visual content based on user input.",
+                            }
+                          ],
+                          concepts: [],
+                          examFocus: "Understand Gemini's integration and customization in Workspace. Exam tests ability to distinguish between standard and custom AI workflows.",
+                          traps: [],
+                        },
+                        {
+                          id: "vertex-ai-studio",
+                          title: "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform)",
+                          studyQA: [
+                            {
+                              question: "What is the purpose of Chat mode in Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform)?",
+                              answer: "Chat mode in Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) allows users to interact with generative models conversationally, test prompts, and prototype chat-based applications.",
+                            },
+                            {
+                              question: "What is the Image section of Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) used for?",
+                              answer: "The Image section is used to generate, edit, and experiment with images using GenAI models, supporting creative and design workflows.",
+                            },
+                            {
+                              question: "What is the role of the Video section in Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform)?",
+                              answer: "The Video section enables users to generate and manipulate video content using GenAI, supporting tasks like video creation and editing.",
+                            },
+                            {
+                              question: "What does the Music section allow you to do?",
+                              answer: "The Music section allows users to generate and experiment with music and audio content using GenAI models.",
+                            },
+                            {
+                              question: "What use cases does the Speech section cover?",
+                              answer: "The Speech section covers use cases such as speech-to-text, text-to-speech, and audio content generation, enabling voice-driven applications.",
+                            },
+                            {
+                              question: "What does Live mode enable in Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform)?",
+                              answer: "Live mode enables real-time interaction and testing of GenAI models, supporting rapid prototyping and deployment of live applications.",
+                            }
+                          ],
+                          concepts: [],
+                          examFocus: "Know the capabilities of each section in Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform). Exam tests ability to select the right tool for prototyping and content creation.",
+                          traps: [],
+                        },
+                        {
+                          id: "agent-builder",
+                          title: "Agent Builder",
+                          studyQA: [
+                            {
+                              question: "What is the Agent Garden?",
+                              answer: "Agent Garden is a collection of pre-built and community-contributed agents in Vertex AI (Gemini Enterprise Agent Platform) Agent Builder, allowing users to discover, test, and deploy agents for various use cases.",
+                            },
+                            {
+                              question: "What is the Agent-to-Agent (A2A) architecture?",
+                              answer: "Agent-to-Agent (A2A) architecture enables multiple agents to collaborate and communicate, orchestrating complex workflows and tasks across different domains.",
+                            },
+                            {
+                              question: "What is the purpose of Agent-to-Agent example code?",
+                              answer: "Agent-to-Agent example code demonstrates how to implement communication and collaboration between agents, serving as a reference for building multi-agent solutions.",
+                            }
+                          ],
+                          concepts: [],
+                          examFocus: "Understand the features and use cases of Agent Builder. Exam tests ability to leverage pre-built agents and design multi-agent workflows.",
+                          traps: [],
+                        },
+                  {
+                    id: "security",
+                    title: "Security",
+                    studyQA: [
+                      {
+                        question: "Why must security be considered at every stage of the ML lifecycle?",
+                        answer: "Security must be considered at every stage of the ML lifecycle to protect data, models, and infrastructure from threats such as data leakage, model theft, and adversarial attacks. Proactive security ensures compliance, privacy, and trust in AI systems.",
+                      },
+                      {
+                        question: "What is the purpose of Google's Secure AI Framework (SAIF)?",
+                        answer: "Google's Secure AI Framework (SAIF) provides guidelines and best practices to help organizations build, deploy, and maintain secure AI systems, addressing risks such as data poisoning, model theft, and prompt injection.",
+                      }
+                    ],
+                    concepts: [],
+                    examFocus: "Understand the importance of security and the role of SAIF. Exam tests awareness of AI-specific risks and mitigation strategies.",
+                    traps: [],
+                  },
+                  {
+                    id: "vertex-search-grounding",
+                    title: "Vertex Search & Grounding",
+                    studyQA: [
+                      {
+                        question: "What is Retrieval-Augmented Generation (RAG) and what problem does it solve?",
+                        answer: "Retrieval-Augmented Generation (RAG) is a technique that combines information retrieval with generative models to provide up-to-date, contextually relevant answers by incorporating external data sources at inference time. It solves the problem of outdated or incomplete model knowledge.",
+                      },
+                      {
+                        question: "What is Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) and what is it used for?",
+                        answer: "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) is a Google Cloud service that enables enterprise search across structured and unstructured data, supporting use cases like knowledge management, customer support, and grounding GenAI responses in enterprise data.",
+                      },
+                      {
+                        question: "What does 'grounding' mean in a GenAI context?",
+                        answer: "In GenAI, 'grounding' means connecting model responses to authoritative, real-world data sources to improve accuracy, reliability, and trustworthiness of generated outputs.",
+                      },
+                      {
+                        question: "Why does using Google Search and Google Maps for grounding improve answer reliability?",
+                        answer: "Using Google Search and Maps for grounding allows GenAI models to reference up-to-date, authoritative information, reducing hallucinations and increasing the factual accuracy of responses.",
+                      },
+                      {
+                        question: "How does Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) support enterprise grounding?",
+                        answer: "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) enables enterprise grounding by integrating with internal data sources, allowing GenAI models to cite and use company-specific knowledge for more accurate and relevant responses.",
+                      }
+                    ],
+                    concepts: [],
+                    examFocus: "Know when to use RAG, grounding, and Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform). Exam tests ability to select the right approach for data freshness and reliability.",
+                    traps: [],
+                  },
+            {
+              id: "hardware-compute",
+              title: "Hardware & Compute",
+              studyQA: [
+                {
+                  question: "What are TPUs and what workloads are they optimized for?",
+                  answer: "TPUs (Tensor Processing Units) are custom accelerators developed by Google for high-performance machine learning workloads, especially deep learning and large-scale training and inference. They are optimized for tensor operations and are widely used for training and serving large models.",
+                },
+                {
+                  question: "What are iGPUs and how do they differ from dedicated GPUs?",
+                  answer: "iGPUs (integrated GPUs) are graphics processors built into the CPU, sharing memory with the main processor. Dedicated GPUs are separate hardware components with their own memory, offering significantly higher performance for AI and ML workloads.",
+                },
+                {
+                  question: "Why are GPUs fundamental for training AI models?",
+                  answer: "GPUs (Graphics Processing Units) are fundamental for AI model training because they can perform parallel computations on large datasets, accelerating the training of deep learning models compared to CPUs.",
+                },
+                {
+                  question: "What is CUDA and what role does it play in using GPUs?",
+                  answer: "CUDA is a parallel computing platform and API developed by NVIDIA that allows developers to use NVIDIA GPUs for general purpose processing, including machine learning and deep learning workloads.",
+                }
+              ],
+              concepts: [],
+              examFocus: "Understand the differences and use cases for each hardware type. Exam tests when to use TPUs, GPUs, or CPUs for different ML workloads.",
+              traps: [],
+            },
+            {
+              id: "training-data",
+              title: "Training & Data",
+              studyQA: [
+                {
+                  question: "What is data labeling and why is it important in supervised learning?",
+                  answer: "Data labeling is the process of annotating data with meaningful tags or labels, which is essential for supervised learning as it enables models to learn the relationship between input data and the correct output.",
+                },
+                {
+                  question: "What is fine-tuning of an LLM and when is it necessary?",
+                  answer: "Fine-tuning is the process of further training a pre-trained LLM on a specific dataset to adapt it to a particular task or domain. It is necessary when the base model does not perform adequately on specialized tasks or data.",
+                },
+                {
+                  question: "What is unstructured data?",
+                  answer: "Unstructured data refers to information that does not have a predefined data model or organization, such as text, images, audio, and video. GenAI models are particularly effective at processing unstructured data.",
+                },
+                {
+                  question: "What are semi-structured data?",
+                  answer: "Semi-structured data have some organizational properties but do not conform to a rigid structure, such as JSON, XML, or log files. They are more flexible than structured data but easier to process than unstructured data.",
+                },
+                {
+                  question: "What is structured data and where is it typically used?",
+                  answer: "Structured data is highly organized and formatted in a way that is easily searchable, such as in relational databases and spreadsheets. It is typically used in traditional analytics and business intelligence applications.",
+                }
+              ],
+              concepts: [],
+              examFocus: "Know the differences between data types and when to use each. Exam tests data preparation and selection for ML projects.",
+              traps: [],
+            },
+      {
+        id: "vertex-ai-overview",
+        title: "Vertex AI Platform (Gemini Enterprise Agent Platform)",
+        studyQA: [
+          {
+            question: "What is Vertex AI (Gemini Enterprise Agent Platform) and what core services does it offer for Generative AI?",
+            answer: "Vertex AI (Gemini Enterprise Agent Platform) is Google Cloud's enterprise machine learning platform that unifies the end-to-end GenAI lifecycle. Core services include Model Garden (access to 150+ Google, open-source, and third-party models), Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) (prompt prototyping and testing), Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) & Conversation / Agent Builder, and ML Pipelines for production operationalization.",
+          },
+          {
+            question: "What is Model Garden and how does it benefit enterprise architects?",
+            answer: "Model Garden is a managed model repository in Vertex AI (Gemini Enterprise Agent Platform) where organizations can discover, test, customize, and deploy foundation models (Gemini, Imagen, Codey, Gemma, Claude, Llama, and partner models) with turnkey enterprise security, IAM controls, and one-click endpoints.",
+          }
+        ],
+        concepts: [
+          "Unified ML platform for GenAI",
+          "Model Garden: Access to models",
+          "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform): Prototyping interface",
+          "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) and Conversation",
+          "Agent Builder capabilities",
+          "Vertex AI (Gemini Enterprise Agent Platform) Pipelines for workflow automation",
+          "Feature Store for ML feature management",
+          "Model Registry for versioning",
+        ],
+        examFocus:
+          "Know the purpose of each component. Exam tests product selection based on requirements, not feature memorization.",
+        traps: [
+          "Confusing Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) with Google AI Studio",
+          "Not knowing when to use Model Garden vs direct API",
+          "Mixing up Agent Builder vs custom agent development",
+        ],
+      },
+      {
+        id: "vertex-vs-google-ai-studio",
+        title: "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) vs Google AI Studio",
+        studyQA: [
+          {
+            question: "What are the primary differences between Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) and Google AI Studio?",
+            answer: "Google AI Studio is a fast, web-based prototyping environment for individual developers using simple API keys, outside Google Cloud project boundaries. Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) is enterprise-ready within Google Cloud, featuring IAM role-based security, VPC Service Controls, Customer-Managed Encryption Keys (CMEK), enterprise SLAs, and a contractual guarantee that customer data is never used to train base models.",
+          },
+          {
+            question: "When must an organization migrate from Google AI Studio to Vertex AI (Gemini Enterprise Agent Platform)?",
+            answer: "Migration to Vertex AI (Gemini Enterprise Agent Platform) is required as soon as the project moves to production, processes customer PII, requires private VPC networking, needs enterprise compliance (HIPAA, SOC2, FedRAMP), or requires team-based IAM access controls.",
+          }
+        ],
+        concepts: [
+          "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform): Enterprise, in GCP, production-ready",
+          "Google AI Studio: Consumer-focused, quick prototyping",
+          "API key differences and security implications",
+          "When to migrate from Google AI Studio to Vertex",
+        ],
+        examFocus:
+          "Major exam topic. Enterprise scenarios = Vertex AI (Gemini Enterprise Agent Platform). Quick demos/personal projects = Google AI Studio. Security requirements always point to Vertex.",
+        traps: [
+          "Assuming they are interchangeable",
+          "Using Google AI Studio API keys in production",
+          "Not recognizing enterprise compliance requirements",
+        ],
+      },
+      {
+        id: "grounding-rag",
+        title: "Grounding and RAG",
+        studyQA: [
+          {
+            question: "What is Grounding in Vertex AI (Gemini Enterprise Agent Platform) and how does it prevent hallucinations?",
+            answer: "Grounding anchors the model's responses in verifiable, authoritative sources of truth (such as Google Search or enterprise databases indexed by Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform)). It prevents hallucinations by providing the model with fresh reference documents during inference and generating citations linking claims to evidence.",
+          },
+          {
+            question: "What are the three steps in the Retrieval-Augmented Generation (RAG) architecture?",
+            answer: "1) Retrieval: When a user submits a query, semantic embeddings search a vector database for the most relevant document chunks. 2) Augmentation: The retrieved chunks are injected into the LLM's prompt context along with the user's prompt. 3) Generation: The model generates an answer strictly grounded in the supplied context chunks.",
+          }
+        ],
+        concepts: [
+          "Grounding: Connecting responses to real data sources",
+          "RAG: Retrieval-Augmented Generation pattern",
+          "RAG steps: Retrieval → Augmentation → Generation",
+          "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) for enterprise search",
+          "Vector databases for semantic search",
+          "When grounding vs fine-tuning vs RAG",
+        ],
+        examFocus:
+          "Know the decision tree: Need current data? → Grounding/RAG. Need behavior change? → Fine-tuning. Need both? → Combine approaches.",
+        traps: [
+          "Thinking RAG replaces fine-tuning",
+          "Not understanding grounding data freshness",
+          "Overcomplicating when simple grounding suffices",
+        ],
+      },
+      {
+        id: "agents-applications",
+        title: "Agents and GenAI Applications",
+        studyQA: [
+          {
+            question: "What is Vertex AI (Gemini Enterprise Agent Platform) Agent Builder and when is it preferred over raw LLM prompts?",
+            answer: "Vertex AI (Gemini Enterprise Agent Platform) Agent Builder enables low-code creation of intelligent conversational and workflow agents that can execute multi-step business logic, query enterprise data via Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform), call external APIs using OpenAPI tool extensions, and follow step-by-step playbooks. It is preferred when applications need to perform external actions rather than just generating static text.",
+          },
+          {
+            question: "What is Google Agentspace and what enterprise use cases does it address?",
+            answer: "Google Agentspace is a unified enterprise platform that gives knowledge workers access to secure, governed AI agents that connect across workplace data (Drive, Docs, ERP, CRM) to answer questions, draft documents, and automate repetitive organizational workflows.",
+          }
+        ],
+        concepts: [
+          "Conversational agents: Understanding intent and responding",
+          "Workflow agents: Automating multi-step tasks",
+          "Agent Builder for creating AI agents",
+          "Playbooks: Defining step-by-step agent behaviors",
+          "NotebookLM: AI-first document notebook",
+          "Agentspace: Enterprise AI assistant platform",
+        ],
+        examFocus:
+          "Know when to use agents vs simple prompting. Agents excel at multi-step tasks requiring tool integration.",
+        traps: [
+          "Using agents for simple Q&A when prompting suffices",
+          "Confusing NotebookLM with Jupyter notebooks",
+          "Not understanding agent workflow patterns",
+        ],
+      },
+      {
+        id: "security-services",
+        title: "Security and Data Protection",
+        studyQA: [
+          {
+            question: "What is Google Cloud's data governance guarantee for Vertex AI (Gemini Enterprise Agent Platform) customer data?",
+            answer: "Google Cloud guarantees that customer prompts, generated responses, and cached context in Vertex AI (Gemini Enterprise Agent Platform) are NEVER used to train Google's foundation models, are never accessible to other customers, and remain customer-owned within their defined Google Cloud tenant project.",
+          },
+          {
+            question: "How does Sensitive Data Protection (Cloud DLP) integrate into GenAI security?",
+            answer: "Cloud DLP acts as an automated safety proxy that inspects incoming user prompts and outgoing model completions to identify, redact, or mask sensitive personal identifiers (PII), payment credentials, and confidential records before persistence.",
+          }
+        ],
+        concepts: [
+          "Cloud DLP for PII detection and protection",
+          "Security Command Center for infrastructure security",
+          "SAIF: Secure AI Framework",
+          "Data poisoning and prompt injection risks",
+          "Model theft prevention",
+        ],
+        examFocus:
+          "DLP is the go-to answer for data protection/PII questions. Security Command Center for infrastructure.",
+        traps: [
+          "Confusing DLP with other security tools",
+          "Ignoring AI-specific security risks",
+          "Not considering data protection in GenAI pipelines",
+        ],
+      },
+    ],
+  },
+  {
+    id: "improve-output",
+    title: "Techniques to Improve Model Output",
+    weight: 20,
+    description: "Fine-tuning, RAG, prompt engineering, and optimization",
+    topics: [
+      {
+        id: "overview",
+        title: "Overview",
+        studyQA: [
+          {
+            question: "What is prompt tuning and how does it differ from fine-tuning?",
+            answer: "Prompt tuning involves optimizing the input prompts to guide the model's output, while fine-tuning adjusts the model's internal parameters using additional training data. Prompt tuning is less resource-intensive and does not require retraining the model.",
+          },
+          {
+            question: "What is zero-shot prompting?",
+            answer: "Zero-shot prompting is a technique where the model is given a task without any example. It is suitable for simple tasks where the model can generalize from its pre-training.",
+          },
+          {
+            question: "What is few-shot prompting and when is it preferable?",
+            answer: "Few-shot prompting involves providing the model with a few examples to guide its output. It is preferable when you need consistent formatting or when the task is ambiguous without context.",
+          },
+          {
+            question: "What is chaining and why is it useful in complex workflows?",
+            answer: "Chaining refers to the sequential use of multiple prompts, where the output of one prompt becomes the input for the next. This is useful for decomposing complex tasks into manageable steps.",
+          },
+          {
+            question: "What is Chain of Thought prompting and when should it be used?",
+            answer: "Chain of Thought prompting encourages the model to reason step-by-step, making it suitable for tasks that require logical reasoning or multi-step problem solving.",
+          }
+        ]
+      },
+      {
+        id: "fine-tuning-approaches",
+        title: "Fine-tuning Approaches",
+        studyQA: [
+          {
+            question: "What is Parameter-Efficient Fine-Tuning (PEFT / LoRA) and why is it preferred over full fine-tuning?",
+            answer: "PEFT (specifically LoRA) freezes the base foundation model's weights and trains a small set of low-rank adapter matrices (<1% of parameters). It dramatically reduces compute and GPU memory requirements, avoids catastrophic forgetting, and allows fast switching between task-specific adapters on a shared base model.",
+          },
+          {
+            question: "When is Supervised Fine-Tuning necessary versus prompt engineering?",
+            answer: "Fine-tuning is needed when you must enforce a strict, specialized output format (e.g. domain-specific JSON schemas), teach specialized syntax (SQL/proprietary code), or adopt a unique brand persona that cannot be reliably steered by system prompts alone. Fine-tuning should NOT be used to teach new factual knowledge—use RAG for facts.",
+          },
+          {
+            question: "What is Model Distillation in Vertex AI (Gemini Enterprise Agent Platform)?",
+            answer: "Distillation trains a smaller, faster 'student' model (e.g. Gemini 1.5 Flash) using probability outputs and reasoning steps generated by a larger 'teacher' model (Gemini 1.5 Pro). This preserves high reasoning quality while delivering low latency and lower cost in production.",
+          }
+        ],
+        concepts: [
+          "Supervised fine-tuning: Task-specific adaptation",
+          "RLHF: Reinforcement Learning from Human Feedback",
+          "LoRA and parameter-efficient methods",
+          "Continued pre-training vs fine-tuning",
+          "When NOT to fine-tune",
+        ],
+        examFocus:
+          "Fine-tuning is expensive and slow. Exam tests whether you recognize when simpler approaches (prompting, RAG) should be tried first.",
+        traps: [
+          "Jumping to fine-tuning before trying prompting",
+          "Confusing fine-tuning with continued pre-training",
+          "Not considering data requirements for fine-tuning",
+        ],
+      },
+      {
+        id: "evaluation-methods",
+        title: "Model Evaluation",
+        studyQA: [
+          {
+            question: "How does the Vertex AI (Gemini Enterprise Agent Platform) Gen AI Evaluation Service assess response quality?",
+            answer: "Vertex AI (Gemini Enterprise Agent Platform) Evaluation combines computational metrics (ROUGE, BLEU, Exact Match) with Auto-Evaluation using a powerful foundation model as an evaluator judge. It scores responses across key criteria: Groundedness/Faithfulness, Coherence, Safety, and Question Answering Quality.",
+          },
+          {
+            question: "Why is Groundedness/Faithfulness metric vital in enterprise RAG evaluation?",
+            answer: "Groundedness measures whether every claim made in the model's generated response can be traced back and verified against the provided source context chunks. A low groundedness score indicates hallucination, even if the text sounds fluent and confident.",
+          }
+        ],
+        concepts: [
+          "Automatic metrics: BLEU, ROUGE, perplexity",
+          "Human evaluation importance",
+          "Task-specific evaluation criteria",
+          "A/B testing in production",
+          "Model monitoring for drift detection",
+        ],
+        examFocus:
+          "Understand that automatic metrics have limitations. Human evaluation remains critical for quality assessment.",
+        traps: [
+          "Over-relying on automatic metrics",
+          "Not establishing evaluation criteria upfront",
+          "Ignoring task-specific quality requirements",
+        ],
+      },
+      {
+        id: "sampling-parameters",
+        title: "Sampling Parameters",
+        studyQA: [
+          {
+            question: "How do Temperature, Top-P, and Top-K collectively shape LLM token generation?",
+            answer: "Top-K narrows candidate tokens to the top K most likely words. Top-P (nucleus sampling) selects from the smallest set of tokens whose cumulative probability exceeds P. Temperature scales the probability curve: low temperature (<0.2) makes selections deterministic and fact-focused, while high temperature (>0.8) flattens probabilities for creative variance.",
+          },
+          {
+            question: "What parameter settings should you use for financial, medical, or legal text extraction?",
+            answer: "Set Temperature = 0.0 to 0.2 and Top-P = 0.95. This minimizes random sampling and ensures repeatable, highly deterministic, and factually grounded outputs.",
+          }
+        ],
+        concepts: [
+          "Temperature: Controls randomness (0=deterministic, higher=creative)",
+          "Top-P (nucleus sampling): Probability-based token selection",
+          "Top-K: Fixed number of token candidates",
+          "Token count and output length limits",
+          "Safety settings for content filtering",
+        ],
+        examFocus:
+          "Know what each parameter does. Temperature is most commonly tested.",
+        traps: [
+          "Thinking temperature affects quality, not randomness",
+          "Confusing Top-P and Top-K effects",
+          "Forgetting safety settings exist",
+        ],
+      }
+    ],
+  },
+  {
+    id: "business-strategies",
+    title: "Business Strategies for GenAI Solutions",
+    weight: 15,
+    description: "ROI, governance, responsible AI, and organizational adoption",
+    topics: [
+      {
+        id: "overview",
+        title: "Overview",
+        studyQA: [
+          {
+            question: "What is the role of Responsible AI in business decisions?",
+            answer: "Responsible AI ensures that AI systems are fair, transparent, safe, and accountable, which is critical for building trust, meeting regulatory requirements, and making ethical business decisions.",
+          },
+          {
+            question: "What is Human-in-the-Loop (HITL) and when is it essential?",
+            answer: "Human-in-the-Loop (HITL) refers to incorporating human oversight and intervention in AI systems, which is essential for high-stakes decisions, content moderation, and applications where quality and safety are critical.",
+          },
+          {
+            question: "What is the importance of data quality in GenAI projects?",
+            answer: "Data quality directly impacts the performance and reliability of GenAI models. High-quality, well-governed data ensures accurate, fair, and robust AI outputs.",
+          },
+          {
+            question: "What are the main cost and performance tradeoffs in GenAI solutions?",
+            answer: "Cost and performance tradeoffs involve balancing model size, latency, and token pricing. Smaller models and batch processing reduce costs, while larger models and real-time processing increase performance but may be more expensive.",
+          }
+        ]
+      },
+      {
+        id: "responsible-ai",
+        title: "Responsible AI Principles",
+        studyQA: [
+          {
+            question: "What are Google's 7 AI Principles and how should an enterprise apply them?",
+            answer: "Google's 7 AI Principles are: 1) Be socially beneficial, 2) Avoid creating or reinforcing unfair bias, 3) Be built and tested for safety, 4) Be accountable to people, 5) Incorporate privacy design principles, 6) Uphold high standards of scientific excellence, and 7) Be made available for uses that accord with these principles. Enterprises apply them by setting up cross-functional governance reviews before releasing GenAI applications.",
+          },
+          {
+            question: "What are the 4 technologies Google explicitly commits NOT to design or deploy?",
+            answer: "Google will not pursue: 1) Technologies likely to cause overall harm, 2) Weapons or technologies whose principal purpose is injury, 3) Surveillance technologies violating internationally accepted human rights norms, and 4) Technologies contravening international law and human rights.",
+          },
+          {
+            question: "How does Google's Secure AI Framework (SAIF) protect enterprise GenAI deployments?",
+            answer: "SAIF provides a 6-pillar framework: 1) Expand strong security foundations to the AI ecosystem, 2) Extend detection and response to AI, 3) Automate defenses to keep pace with attacks, 4) Harmonize platform-level controls, 5) Adapt controls for context-aware risk mitigation, and 6) Contextualize AI system risks to defend against prompt injection and model extraction.",
+          },
+          {
+            question: "How should an enterprise mitigate unfair algorithmic bias in customer-facing GenAI?",
+            answer: "Mitigate bias by evaluating models with diverse demographic datasets, tracking quantitative fairness metrics, applying safety attribute thresholds in Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform), and keeping human reviewers in the loop for sensitive outcomes.",
+          }
+        ],
+        concepts: [
+          "Google AI Principles overview",
+          "Fairness and bias mitigation",
+          "Transparency and explainability",
+          "Privacy and data protection",
+          "Safety and security considerations",
+          "Accountability for AI decisions",
+          "Legal implications: privacy, IP, liability",
+        ],
+        examFocus:
+          "Conceptual understanding, not implementation. Know principles and when they apply to business decisions. Always choose the most 'responsible' answer.",
+        traps: [
+          "Thinking responsible AI is only technical",
+          "Ignoring organizational governance needs",
+          "Not recognizing bias in training data",
+        ],
+      },
+      {
+        id: "cost-optimization",
+        title: "Cost and Performance Tradeoffs",
+        studyQA: [
+          {
+            question: "What factors primarily determine inference cost and latency in Vertex AI (Gemini Enterprise Agent Platform)?",
+            answer: "Key factors include: 1) Token volume (prompt input tokens + generated output tokens), 2) Model size class (Gemini 1.5 Flash vs Gemini 1.5 Pro), 3) Hardware accelerator (TPUs vs GPUs), and 4) Request pattern (synchronous online calls vs asynchronous Vertex AI (Gemini Enterprise Agent Platform) Batch Prediction which offers substantial cost discounts).",
+          },
+          {
+            question: "When should an organization choose Gemini 1.5 Flash over Gemini 1.5 Pro?",
+            answer: "Choose Gemini 1.5 Flash for high-frequency, latency-sensitive, and cost-conscious workloads (such as customer support chat, real-time summarization, and data extraction). Choose Gemini 1.5 Pro when deep multi-step reasoning, complex coding, and extensive multimodal document analysis are required.",
+          },
+          {
+            question: "How does Context Caching on Gemini reduce enterprise operational expenditure?",
+            answer: "Context Caching allows frequently reused input data (such as technical manuals, large code repositories, or reference catalogs) to be cached in the model's context window. Subsequent queries against this cached context cost up to 75% less and dramatically reduce time-to-first-token (TTFT).",
+          },
+          {
+            question: "When is Batch Prediction preferred over Online Prediction?",
+            answer: "Batch Prediction is preferred for non-real-time, asynchronous workloads (e.g. nightly document categorization or processing 100,000 call transcripts). It costs significantly less per token and avoids the need to provision dedicated online throughput.",
+          }
+        ],
+        concepts: [
+          "Token pricing models",
+          "Latency vs accuracy tradeoffs",
+          "Model size vs capability decisions",
+          "Batch vs real-time processing",
+          "Gemini Flash for cost-efficient workloads",
+        ],
+        examFocus:
+          "Business scenarios testing cost awareness. Smaller models for simple tasks, larger for complex. Batch when latency allows.",
+        traps: [
+          "Always choosing largest model",
+          "Not considering token costs at scale",
+          "Ignoring latency requirements",
+        ],
+      },
+      {
+        id: "human-in-the-loop",
+        title: "Human-in-the-Loop (HITL)",
+        studyQA: [
+          {
+            question: "What is Human-in-the-Loop (HITL) and when is it mandatory for enterprise AI?",
+            answer: "HITL integrates human expertise and review into the AI lifecycle. It is mandatory for high-stakes, irreversible, or regulated decisions (such as clinical medical diagnoses, credit loan approvals, legal compliance reviews, and employee hiring assessments) where automated errors would cause significant harm.",
+          },
+          {
+            question: "What is the difference between pre-generation and post-generation human review?",
+            answer: "Pre-generation review filters and validates incoming prompts or retrieval sources before the LLM processes them (preventing prompt injections or bad data). Post-generation review routes generated model outputs to human reviewers for verification and sign-off before sending them to customers.",
+          },
+          {
+            question: "How does Reinforcement Learning from Human Feedback (RLHF) differ from operational HITL?",
+            answer: "RLHF is a model training technique during development where human rankers train a reward model to align foundation model behaviors. Operational HITL is a real-time production workflow where human staff review, edit, or approve individual live AI actions.",
+          },
+          {
+            question: "When can an AI agent execute actions without human intervention?",
+            answer: "Full autonomy is appropriate only for low-risk, easily reversible tasks with clear boundaries (e.g., retrieving public FAQs, sorting internal tickets, or generating draft notes). Any action that mutates financial accounts or accesses sensitive PII must require human confirmation.",
+          }
+        ],
+        concepts: [
+          "Content moderation: Human review of AI outputs",
+          "Sensitive applications: Healthcare, finance oversight",
+          "High-risk decisions: Human accountability",
+          "Pre-generation review: Validating inputs",
+          "Post-generation review: Continuous feedback",
+        ],
+        examFocus:
+          "Know when human oversight is essential. High-stakes decisions always benefit from HITL.",
+        traps: [
+          "Assuming AI can fully replace human judgment",
+          "Ignoring HITL for 'simple' applications",
+          "Not building feedback loops into AI systems",
+        ],
+      },
+      {
+        id: "data-quality",
+        title: "Data Quality and Management",
+        studyQA: [
+          {
+            question: "Why is data quality more influential on RAG accuracy than foundation model size?",
+            answer: "In Retrieval-Augmented Generation (RAG), the model synthesizes answers directly from retrieved context chunks. If enterprise source documents are inaccurate, out of date, duplicate, or contradictory, the model will faithfully generate hallucinated or wrong answers ('Garbage In, Garbage Out') regardless of how capable the base LLM is.",
+          },
+          {
+            question: "What are the key dimensions of data quality for generative AI systems?",
+            answer: "The critical dimensions are: 1) Accuracy (factual correctness), 2) Completeness (no omitted essential context), 3) Consistency (uncontradictory records across databases), 4) Timeliness/Freshness (up-to-date information), and 5) Governance & Lineage (clear provenance and access permissions).",
+          },
+          {
+            question: "How does Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) process unstructured enterprise data?",
+            answer: "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) automatically ingests unstructured formats (PDFs, Word docs, HTML, audio, video) from Cloud Storage, extracts text via OCR, chunks content into semantic units, generates high-dimensional embeddings, and builds a vector index for semantic retrieval.",
+          },
+          {
+            question: "How does Sensitive Data Protection (Cloud DLP) safeguard data in GenAI pipelines?",
+            answer: "Cloud DLP inspects, classifies, and redacts or masks sensitive data (such as PII, credit cards, SSNs, and healthcare IDs) from prompts and document corpuses before they are passed to LLMs or stored in vector databases.",
+          }
+        ],
+        concepts: [
+          "Structured vs unstructured data",
+          "Data quality dimensions: accuracy, completeness, consistency",
+          "GenAI excels with unstructured data (emails, PDFs, images)",
+          "Data governance and access controls",
+          "PII and sensitive data handling",
+        ],
+        examFocus:
+          "Understand that GenAI is particularly powerful for unstructured data. Data quality directly impacts AI quality.",
+        traps: [
+          "Ignoring data quality for AI projects",
+          "Assuming GenAI only works with structured data",
+          "Forgetting about data privacy requirements",
+        ],
+      }
+    ],
+  },
+]
+
+export type Question = {
+  id: string
+  sectionId: string
+  topicId: string
+  question: string
+  options: string[]
+  correctIndex: number
+  explanation: string
+  whyOthersWrong: string[]
+  difficulty: "easy" | "medium" | "hard"
+  isSampleExam?: boolean
+}
+
+export const PRACTICE_QUESTIONS: Question[] = [
+  {
+    id: "q1",
+    sectionId: "fundamentals",
+    topicId: "gemini-vs-gemma",
+    question:
+      "Your organization requires full control over model weights for compliance reasons and wants to host the model in their own infrastructure. Which Google AI model family should you recommend?",
+    options: [
+      "Gemini Pro via Vertex AI (Gemini Enterprise Agent Platform) API",
+      "Gemma open weights models",
+      "PaLM 2 via Google AI Studio",
+      "Gemini via Google AI Studio API",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Gemma models are open-weight, meaning organizations can download, host, and customize them on their own infrastructure. This provides full control required for strict compliance scenarios.",
+    whyOthersWrong: [
+      "Gemini Pro via Vertex AI (Gemini Enterprise Agent Platform) is API-accessed only; you cannot access or control the model weights.",
+      "PaLM 2 via Google AI Studio does not provide access to model weights and is not the current recommended approach.",
+      "Gemini via Google AI Studio is consumer-focused and API-only; no weight access.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q2",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-vs-google-ai-studio",
+    question:
+      "A startup wants to quickly prototype a chatbot for a demo next week. They have no Google Cloud account yet. What should they use?",
+    options: [
+      "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) with a new GCP project",
+      "Google AI Studio with a Google account",
+      "Deploy Gemma on Cloud Run",
+      "Use Vertex AI (Gemini Enterprise Agent Platform) Agent Builder",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Google AI Studio allows quick prototyping with just a Google account, no GCP setup required. Ideal for demos and rapid iteration.",
+    whyOthersWrong: [
+      "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) requires GCP account setup, billing configuration, and more time than available.",
+      "Deploying Gemma requires infrastructure setup, far too complex for a quick demo.",
+      "Agent Builder requires Vertex AI (Gemini Enterprise Agent Platform) access and GCP project, overkill for a simple prototype.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q3",
+    sectionId: "improve-output",
+    topicId: "fine-tuning-approaches",
+    question:
+      "Your model produces good responses but occasionally uses outdated product pricing. What is the MOST cost-effective first approach?",
+    options: [
+      "Fine-tune the model with updated pricing data",
+      "Implement RAG with a pricing database",
+      "Switch to a larger model",
+      "Increase the temperature parameter",
+    ],
+    correctIndex: 1,
+    explanation:
+      "RAG (Retrieval-Augmented Generation) connects the model to external data sources like a pricing database, ensuring current information without expensive fine-tuning.",
+    whyOthersWrong: [
+      "Fine-tuning is expensive, slow, and prices change frequently making this approach impractical.",
+      "Model size does not affect knowledge of specific current data like prices.",
+      "Temperature affects randomness/creativity, not factual accuracy or data freshness.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q4",
+    sectionId: "fundamentals",
+    topicId: "prompting-techniques",
+    question:
+      "You need the model to solve a complex math word problem. Which prompting technique is MOST likely to improve accuracy?",
+    options: [
+      "Zero-shot prompting",
+      "Few-shot prompting with similar problems",
+      "Chain-of-thought prompting",
+      "Reducing temperature to 0",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Chain-of-thought prompting encourages the model to show step-by-step reasoning, significantly improving accuracy on complex reasoning tasks like math problems.",
+    whyOthersWrong: [
+      "Zero-shot may work for simple tasks but complex math benefits from structured reasoning.",
+      "Few-shot shows format/style but does not inherently improve reasoning process.",
+      "Temperature affects randomness, not reasoning quality; low temperature alone does not improve problem-solving.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q5",
+    sectionId: "business-strategies",
+    topicId: "cost-optimization",
+    question:
+      "Your application processes 10,000 customer emails daily for sentiment classification. Latency is not critical. What approach optimizes cost?",
+    options: [
+      "Use Gemini 1.5 Pro for each email in real-time",
+      "Use Gemini 1.5 Flash with batch processing",
+      "Fine-tune Gemma for sentiment and self-host",
+      "Use Gemini 1.0 Pro for lower cost per token",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Gemini 1.5 Flash is optimized for speed and cost. Batch processing aggregates requests for efficiency. When latency is not critical, batch + Flash is most cost-effective.",
+    whyOthersWrong: [
+      "Gemini 1.5 Pro is more expensive per token; overkill for sentiment classification.",
+      "Self-hosting Gemma requires infrastructure costs and maintenance that may exceed API costs at this scale.",
+      "Gemini 1.0 Pro is older; 1.5 Flash is specifically designed for cost-efficient, high-throughput tasks.",
+    ],
+    difficulty: "hard",
+  },
+  {
+    id: "q6",
+    sectionId: "google-cloud-offerings",
+    topicId: "grounding-rag",
+    question:
+      "You want responses to include citations from your company knowledge base. Which Vertex AI (Gemini Enterprise Agent Platform) feature directly supports this?",
+    options: [
+      "Model fine-tuning with internal knowledge base data",
+      "Grounding with Vertex AI Search",
+      "Increasing the model context window size for prompts",
+      "Using detailed system instructions without retrieval"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Grounding with Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) connects model responses to your enterprise data and provides citations. Purpose-built for this use case.",
+    whyOthersWrong: [
+      "Fine-tuning embeds knowledge but does not provide live citations or ensure current data.",
+      "Larger context can hold more data but does not provide citation mechanisms.",
+      "System instructions guide behavior but cannot dynamically retrieve and cite from knowledge bases.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q7",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "Your GenAI application will make loan approval recommendations. Which responsible AI consideration is MOST critical?",
+    options: [
+      "Minimizing token inference costs",
+      "Ensuring fairness and bias mitigation",
+      "Maximizing model response speed",
+      "Using the largest available model"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Loan approvals directly impact people financially. Fairness and bias mitigation are essential to prevent discriminatory outcomes and meet regulatory requirements.",
+    whyOthersWrong: [
+      "Cost optimization is secondary to ethical and legal requirements in financial decisions.",
+      "Speed is irrelevant compared to the consequences of biased loan decisions.",
+      "Model size does not address fairness concerns; smaller models can be fair, larger models can be biased.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q8",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question: "What happens when you set temperature to 0 in a Gemini API call?",
+    options: [
+      "The model refuses to generate any responses",
+      "Responses become deterministic and consistent",
+      "The model generates much longer responses",
+      "Input and output token costs are reduced"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Temperature controls randomness. At 0, the model consistently selects the highest-probability tokens, producing deterministic, repeatable outputs.",
+    whyOthersWrong: [
+      "Temperature 0 does not prevent generation; the model still produces output.",
+      "Temperature does not affect response length; that is controlled by max_tokens.",
+      "Temperature has no effect on pricing; costs are based on tokens processed.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q9",
+    sectionId: "fundamentals",
+    topicId: "prompting-techniques",
+    question:
+      "A team needs the model to respond as a financial advisor when helping customers. Which prompting technique should they use?",
+    options: [
+      "Zero-shot prompting",
+      "Role prompting",
+      "Chain-of-thought prompting",
+      "Few-shot prompting"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Role prompting assigns a persona to the model, guiding it to respond as a specific character or professional role like a financial advisor.",
+    whyOthersWrong: [
+      "Zero-shot prompting gives instructions but doesn't assign a persona or role.",
+      "Chain-of-thought is for step-by-step reasoning, not for role assignment.",
+      "Few-shot provides examples but doesn't inherently assign a role persona.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q10",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "What is the primary purpose of tokenization in large language models?",
+    options: [
+      "To encrypt the input prompt data for security",
+      "To split text into smaller units for processing",
+      "To translate text into different languages",
+      "To compress the data for faster transmission"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Tokenization breaks text into smaller units (tokens) that the model can process. Tokens can be words, subwords, or characters depending on the tokenizer.",
+    whyOthersWrong: [
+      "Tokenization is not about encryption or security.",
+      "Translation is a separate task, not related to tokenization.",
+      "Tokenization structures data for processing, not for compression purposes.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q11",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "Which Vertex AI (Gemini Enterprise Agent Platform) feature allows you to browse and access a variety of AI models including third-party models?",
+    options: [
+      "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform)",
+      "Model Garden",
+      "Agent Builder",
+      "Vertex AI (Gemini Enterprise Agent Platform) Pipelines"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Model Garden is the Vertex AI (Gemini Enterprise Agent Platform) feature that provides access to a curated collection of AI models, including Google models and third-party models.",
+    whyOthersWrong: [
+      "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) is for prototyping and testing, not for browsing model catalogs.",
+      "Agent Builder is for creating conversational AI agents, not model discovery.",
+      "Vertex AI (Gemini Enterprise Agent Platform) Pipelines is for ML workflow automation, not model browsing.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q12",
+    sectionId: "improve-output",
+    topicId: "fine-tuning-approaches",
+    question:
+      "When should you consider fine-tuning a model instead of using prompt engineering?",
+    options: [
+      "When you need quick results with minimal engineering setup",
+      "When the model needs specialized style or syntax that prompts miss",
+      "When you want to reduce per-token API inference costs",
+      "When you need to update the model with breaking news facts"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Fine-tuning is appropriate when the model needs to learn specific behaviors, styles, or domain knowledge that cannot be achieved through prompting alone.",
+    whyOthersWrong: [
+      "For quick results, prompt engineering is more appropriate than fine-tuning.",
+      "Fine-tuning often increases costs, not reduces them.",
+      "Fine-tuning doesn't update knowledge cutoff; RAG or grounding is needed for current data.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q13",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "An AI system for hiring is found to favor candidates from certain universities. This is an example of:",
+    options: [
+      "Hallucination",
+      "Knowledge cutoff limitation",
+      "Bias in training data",
+      "Temperature misconfiguration"
+    ],
+    correctIndex: 2,
+    explanation:
+      "When an AI system shows preference for certain demographics or backgrounds, it typically reflects biases present in the training data.",
+    whyOthersWrong: [
+      "Hallucinations involve generating false information, not systematic preferences.",
+      "Knowledge cutoff is about temporal limitations, not discriminatory patterns.",
+      "Temperature affects randomness/creativity, not discriminatory behavior.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q14",
+    sectionId: "fundamentals",
+    topicId: "gemini-vs-gemma",
+    question:
+      "Which statement best describes the difference between Gemini and Gemma models?",
+    options: [
+      "Gemini is for text only, while Gemma is fully multimodal",
+      "Gemini is managed via API; Gemma is open-weight for self-hosting",
+      "Gemma is larger and more capable than Gemini Pro",
+      "Gemini requires on-premise servers, while Gemma is cloud-only"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Gemini is Google's proprietary, API-accessed model that is fully managed. Gemma is the open-weight family that organizations can download and run on their own infrastructure.",
+    whyOthersWrong: [
+      "Gemini is actually multimodal (text, images, audio, video), not text-only.",
+      "Gemma models are smaller and designed for different use cases, not necessarily more powerful.",
+      "The opposite is true: Gemini is cloud-based API, Gemma can be deployed on-premise.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q15",
+    sectionId: "google-cloud-offerings",
+    topicId: "grounding-rag",
+    question:
+      "In a RAG (Retrieval-Augmented Generation) system, what happens during the 'Augmentation' step?",
+    options: [
+      "The model is fine-tuned with retrieved data",
+      "Retrieved facts are added to the prompt context",
+      "The model generates multiple response options",
+      "Raw documents are stored in a vector database"
+    ],
+    correctIndex: 1,
+    explanation:
+      "In RAG, the Augmentation step takes the retrieved information and incorporates it into the prompt, providing the model with additional context to generate more accurate responses.",
+    whyOthersWrong: [
+      "Fine-tuning is a separate process, not part of RAG's real-time augmentation.",
+      "Generating multiple options is part of the generation step, not augmentation.",
+      "Storing in vector databases is part of the setup/retrieval infrastructure, not the augmentation step.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q16",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "Which Google Cloud tool helps you understand why a model made a specific prediction?",
+    options: [
+      "Cloud DLP",
+      "Vertex Explainable AI",
+      "Security Command Center",
+      "Cloud Armor"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Vertex Explainable AI provides tools to understand model predictions, helping with debugging, bias detection, and building user trust.",
+    whyOthersWrong: [
+      "Cloud DLP is for data loss prevention and PII protection, not model explanations.",
+      "Security Command Center is for infrastructure security, not AI explanations.",
+      "Cloud Armor is for DDoS protection, not AI model interpretability.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q17",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "What is a 'context window' in large language models?",
+    options: [
+      "The web user interface used for entering and testing prompts",
+      "The maximum combined input and output tokens in one call",
+      "The timeout duration limit for model API responses",
+      "The maximum concurrent users allowed to query the model"
+    ],
+    correctIndex: 1,
+    explanation:
+      "A context window is the maximum number of tokens (combining input and output) that a model can handle in a single interaction.",
+    whyOthersWrong: [
+      "Context window is not about the UI, but about token processing capacity.",
+      "Time limits are separate from context window size.",
+      "Concurrent user limits are separate from context window concepts.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q18",
+    sectionId: "improve-output",
+    topicId: "evaluation-methods",
+    question:
+      "Why is human evaluation still important for assessing generative AI outputs?",
+    options: [
+      "Automatic metrics measure token cost rather than output quality",
+      "Automatic metrics miss nuance, tone, and appropriateness",
+      "Human evaluation is faster and cheaper than automation",
+      "Industry regulators prohibit automated model evaluation"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Automatic metrics like BLEU and ROUGE have limitations and cannot fully assess qualities like creativity, appropriateness, and overall coherence that humans can evaluate.",
+    whyOthersWrong: [
+      "Automatic metrics are useful but limited, not always inaccurate.",
+      "Human evaluation is typically slower, not faster than automatic metrics.",
+      "Regulations don't mandate only human evaluation; both approaches have their place.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q19",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "Which Vertex AI (Gemini Enterprise Agent Platform) tool helps automate and manage ML workflows?",
+    options: [
+      "Vertex AI Model Garden (Model catalog)",
+      "Vertex AI Agent Builder (Agent studio)",
+      "Vertex AI Pipelines (ML workflow orchestration)",
+      "Vertex AI Studio (Prompt prototyping console)"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Vertex AI (Gemini Enterprise Agent Platform) Pipelines allows you to orchestrate and automate ML workflows, making it easier to build, deploy, and manage ML systems.",
+    whyOthersWrong: [
+      "Model Garden is for model discovery and access, not workflow automation.",
+      "Agent Builder is for conversational AI, not ML pipeline orchestration.",
+      "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) is for prototyping, not workflow automation.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q20",
+    sectionId: "fundamentals",
+    topicId: "prompting-techniques",
+    question:
+      "What is 'prompt chaining'?",
+    options: [
+      "Using multiple API keys for high-availability redundancy",
+      "Linking sequential prompts where each output feeds the next",
+      "Encrypting prompt payloads for end-to-end data security",
+      "Running multiple foundation models in parallel on one input"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Prompt chaining creates complex workflows where the output of one prompt becomes input for the next, enabling multi-step reasoning and task decomposition.",
+    whyOthersWrong: [
+      "API key management is unrelated to prompt chaining.",
+      "Encryption is a security feature, not a prompting technique.",
+      "Parallel model execution is different from sequential prompt chaining.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q21",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "What is 'HITL' in the context of AI systems?",
+    options: [
+      "High-Intensity Training Loop for neural networks",
+      "Human-In-The-Loop oversight in AI workflows",
+      "Hybrid Intelligence Transfer Learning pipelines",
+      "Hardware Integration Testing Layer for TPUs"
+    ],
+    correctIndex: 1,
+    explanation:
+      "HITL (Human-In-The-Loop) refers to incorporating human oversight and intervention in AI systems, critical for high-stakes applications and quality assurance.",
+    whyOthersWrong: [
+      "This is not a training methodology acronym.",
+      "This is not related to transfer learning concepts.",
+      "This is not a hardware testing term.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q22",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "What is Gemini Nano designed for?",
+    options: [
+      "Large-scale enterprise deployments",
+      "Edge deployment on devices like smartphones",
+      "Training new models from scratch",
+      "Replacing Vertex AI (Gemini Enterprise Agent Platform) in the cloud"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Gemini Nano is Google's most efficient, compact AI model designed for edge deployment on devices like smartphones and embedded systems, enabling local processing.",
+    whyOthersWrong: [
+      "Large-scale enterprise deployments use larger Gemini models via API.",
+      "Gemini Nano is for inference, not training new models.",
+      "Gemini Nano complements cloud services, doesn't replace them.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q23",
+    sectionId: "fundamentals",
+    topicId: "prompting-techniques",
+    question:
+      "What is the ReAct framework in prompt engineering?",
+    options: [
+      "A JavaScript library for building AI chat interfaces",
+      "A framework combining Reasoning and Acting with tools",
+      "A caching method for reducing model response latency",
+      "A training technique for building reactive classifiers"
+    ],
+    correctIndex: 1,
+    explanation:
+      "ReAct (Reason + Act) is a prompting framework that combines reasoning and action. The model thinks, acts (e.g., searches), observes results, and then responds.",
+    whyOthersWrong: [
+      "ReAct is not the React JavaScript library.",
+      "ReAct is about reasoning approach, not response time optimization.",
+      "ReAct is a prompting technique, not a training method.",
+    ],
+    difficulty: "hard",
+  },
+  {
+    id: "q24",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "Which framework does Google Cloud provide for building and maintaining secure AI systems?",
+    options: [
+      "HITL (Human-In-The-Loop Framework)",
+      "SAIF (Secure AI Framework)",
+      "RLHF (Human Feedback Protocol)",
+      "DLP (Data Loss Prevention Model)"
+    ],
+    correctIndex: 1,
+    explanation:
+      "SAIF (Secure AI Framework) is Google Cloud's framework providing tools and guidelines to help build and maintain secure AI systems throughout the lifecycle.",
+    whyOthersWrong: [
+      "HITL is about human oversight, not a security framework.",
+      "RLHF is a training methodology, not a security framework.",
+      "RAG is an architecture pattern, not a security framework.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q25",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "What is NotebookLM?",
+    options: [
+      "A managed Jupyter notebook extension for Google Cloud",
+      "A source-grounded AI notebook for research and synthesis",
+      "A cloud IDE code editor for machine learning engineers",
+      "A graphical interface for distributed model pre-training"
+    ],
+    correctIndex: 1,
+    explanation:
+      "NotebookLM is an AI-first notebook that grounds AI responses in your uploaded documents, helping with research, summarization, and finding connections in your materials.",
+    whyOthersWrong: [
+      "NotebookLM is not a Jupyter extension but a standalone AI research tool.",
+      "It's not a code editor but a document-focused AI assistant.",
+      "It's not for training models but for interacting with documents.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q26",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "What is the difference between pre-training and fine-tuning?",
+    options: [
+      "Pre-training uses labeled data; fine-tuning uses unlabeled data",
+      "Pre-training builds broad knowledge; fine-tuning adapts to a task",
+      "Pre-training is faster and cheaper than parameter fine-tuning",
+      "There is no difference; both terms refer to the same process"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Pre-training is the initial phase where a model learns from vast amounts of data. Fine-tuning then adapts the pre-trained model to specific tasks or domains with additional training.",
+    whyOthersWrong: [
+      "Pre-training often uses unlabeled data; fine-tuning typically uses labeled, task-specific data.",
+      "Pre-training is typically much longer and more resource-intensive than fine-tuning.",
+      "They are distinct processes in the model development lifecycle.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q27",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "What is Vertex AI (Gemini Enterprise Agent Platform) Feature Store used for?",
+    options: [
+      "Storing foundation model weights and checkpoints",
+      "Managing and serving ML features for training and inference",
+      "Hosting static web applications and frontend assets",
+      "Providing distributed Git version control for ML code"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Vertex AI (Gemini Enterprise Agent Platform) Feature Store is used to manage, share, and serve ML features consistently, ensuring that the same feature transformations are applied during both training and inference.",
+    whyOthersWrong: [
+      "Model weights are stored in Model Registry, not Feature Store.",
+      "It's for ML features, not web application hosting.",
+      "Code version control uses git/GitHub, not Feature Store.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q28",
+    sectionId: "business-strategies",
+    topicId: "cost-optimization",
+    question:
+      "Which Gemini model variant is specifically optimized for cost-efficient, high-throughput tasks?",
+    options: [
+      "Gemini Ultra",
+      "Gemini Pro",
+      "Gemini Flash",
+      "Gemini Nano"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Gemini Flash is specifically optimized for speed and cost efficiency, making it ideal for high-volume, latency-sensitive applications where cost per token matters.",
+    whyOthersWrong: [
+      "Gemini Ultra is the most capable but also most expensive variant.",
+      "Gemini Pro is balanced but not specifically optimized for cost.",
+      "Gemini Nano is for edge devices, not cloud-based high-throughput processing.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q29",
+    sectionId: "improve-output",
+    topicId: "fine-tuning-approaches",
+    question:
+      "What is LoRA in the context of model fine-tuning?",
+    options: [
+      "A type of transformer neural network architecture",
+      "Low-Rank Adaptation for parameter-efficient fine-tuning",
+      "A dynamic learning-rate scheduling technique",
+      "An automated metric for evaluating text summarization"
+    ],
+    correctIndex: 1,
+    explanation:
+      "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning method that reduces the number of trainable parameters, making fine-tuning more accessible and cost-effective.",
+    whyOthersWrong: [
+      "LoRA is a fine-tuning technique, not a network architecture like Transformer.",
+      "LoRA is about weight adaptation, not learning rate adjustment.",
+      "LoRA is a training method, not an evaluation metric.",
+    ],
+    difficulty: "hard",
+  },
+  {
+    id: "q30",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "What is Agentspace in Google Cloud?",
+    options: [
+      "A cloud-based IDE environment for software coding",
+      "A central platform for AI agents over enterprise data",
+      "A managed virtual machine hosting infrastructure service",
+      "A relational database management system for SQL"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Agentspace is a centralized platform that allows organizations to manage AI agents that work with company data, integrating with internal systems and acting as research assistants for employees.",
+    whyOthersWrong: [
+      "Agentspace is for AI agent management, not code development.",
+      "It's an AI platform, not a VM hosting service.",
+      "It's for AI agents, not database management.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q31",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "A human resources department deploys a generative AI model to screen job applications and provide a shortlist of candidates to recruiters. Recruiters notice that some seemingly qualified candidates are consistently being overlooked, but the AI provides no explanation for its rankings or exclusions. The company needs to address this lack of transparency. What should they do?",
+    options: [
+      "Collect a larger and more diverse dataset for the gen AI model",
+      "Fine-tune the gen AI model",
+      "Implement explainable gen AI policies",
+      "Develop fairness assessments for the gen AI model"
+    ],
+    correctIndex: 2,
+    explanation:
+      "The core issue is lack of transparency - the AI provides no explanation for its decisions. Implementing explainable AI policies directly addresses this by requiring the system to provide reasoning for its outputs.",
+    whyOthersWrong: [
+      "More data might help with bias but doesn't address the transparency/explainability issue.",
+      "Fine-tuning changes model behavior but doesn't add transparency.",
+      "Fairness assessments are valuable but the specific problem here is lack of explanation, not proven unfairness.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q32",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "A company is evaluating the use of large language models (LLMs) to enhance its operations and customer interactions. What is a primary characteristic of LLMs?",
+    options: [
+      "LLMs excel mainly in narrow technical tasks requiring deep, singular domain expertise across isolated systems",
+      "LLMs learn and generalize effectively from small, uncurated datasets for specialized niche enterprise apps",
+      "LLMs have strong inherent logical reasoning and problem-solving abilities without needing extra prompting",
+      "LLMs are trained on vast datasets, enabling broad language and context understanding, and adaptability across many tasks"
+    ],
+    correctIndex: 3,
+    explanation:
+      "The defining characteristic of LLMs is their training on massive datasets, which enables broad language understanding and the ability to generalize across many different tasks.",
+    whyOthersWrong: [
+      "LLMs are generalists, not specialists in singular domains.",
+      "LLMs require vast datasets for training, not small datasets.",
+      "LLMs often need prompting techniques like chain-of-thought to improve reasoning.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q33",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "An AI robot learns optimal package delivery routes in a city. It receives positive scores for fast, successful deliveries and negative scores for delays or failures. Through this feedback, the robot improves its navigation over time. What type of machine learning is being used to train the robot?",
+    options: [
+      "Supervised learning",
+      "Deep learning",
+      "Unsupervised learning",
+      "Reinforcement learning"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Reinforcement learning involves an agent learning through interaction with an environment, receiving rewards or penalties based on its actions. This describes the delivery robot scenario exactly.",
+    whyOthersWrong: [
+      "Supervised learning uses labeled input-output pairs, not reward/penalty feedback.",
+      "Deep learning is an architecture type, not a learning paradigm.",
+      "Unsupervised learning finds patterns in unlabeled data without explicit feedback.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q34",
+    sectionId: "google-cloud-offerings",
+    topicId: "agents-applications",
+    question:
+      "A company wants to use generative AI to automate complex workflows and improve decision-making across its various departments. They are considering implementing AI agents as a key component of their strategy. What is the primary function of an AI agent in a gen AI system?",
+    options: [
+      "To provide the computing power for training and running advanced AI models",
+      "To serve as the primary user interface for interacting with AI models",
+      "To be a smart system that can analyze, use tools, and make decisions to reach goals",
+      "To act as a central storage repository for the data that AI models use"
+    ],
+    correctIndex: 2,
+    explanation:
+      "An AI agent is a smart system that can analyze situations, use available tools, and make autonomous decisions to achieve specified goals. This is their core function in GenAI systems.",
+    whyOthersWrong: [
+      "Computing power is provided by infrastructure, not agents.",
+      "UI is separate from agent functionality.",
+      "Data storage is handled by databases and storage systems, not agents.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q35",
+    sectionId: "fundamentals",
+    topicId: "gemini-vs-gemma",
+    question:
+      "An advertising agency needs to quickly generate many photorealistic images from text for client campaigns because traditional photoshoots are slow and costly. They want to rapidly create high-quality visuals from text and reduce expenses. Which Google foundation model should they use?",
+    options: [
+      "Gemini",
+      "Gemma",
+      "Veo",
+      "Imagen"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Imagen is Google's text-to-image generation model, specifically designed for creating photorealistic images from text descriptions. This is exactly what the advertising agency needs.",
+    whyOthersWrong: [
+      "Gemini is multimodal but optimized for understanding, not image generation.",
+      "Gemma is an open-weight text model, not for image generation.",
+      "Veo is for video generation, not static images.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q36",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A company is planning to integrate generative AI into its operations but is wary of becoming dependent on a single technology provider. They prioritize the ability to choose and integrate different AI tools and platforms as their needs evolve. Which inherent characteristic of Google Cloud would address this concern?",
+    options: [
+      "Google Cloud's emphasis on an open approach within its AI offerings",
+      "Google Cloud's commitment to tightly integrated, proprietary AI solutions",
+      "Google Cloud's strategy prioritizing fully managed AI services that simplify the user experience",
+      "Google Cloud's primary focus on automating AI workflows"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Google Cloud emphasizes an open approach with options like Gemma (open weights), support for open-source frameworks, and Model Garden with third-party models, reducing vendor lock-in.",
+    whyOthersWrong: [
+      "Proprietary solutions would increase vendor lock-in, the opposite of what the company wants.",
+      "Managed services are about simplicity, not vendor independence.",
+      "Workflow automation doesn't address the vendor lock-in concern.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q37",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A consulting research team needs to analyze multiple lengthy reports and documents to find key trends and make client recommendations. They require a method to quickly understand each document's core findings, link information across sources, and efficiently organize insights for their report. Manual methods are too slow and complex. Which Google Cloud offering should they use?",
+    options: [
+      "NotebookLM",
+      "Gemini app",
+      "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform)",
+      "Google Workspace with Gemini"
+    ],
+    correctIndex: 0,
+    explanation:
+      "NotebookLM is specifically designed for analyzing multiple documents, finding connections, and organizing insights. It grounds AI responses in your uploaded documents for research and summarization.",
+    whyOthersWrong: [
+      "Gemini app is for general queries, not deep document analysis.",
+      "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) is for enterprise search, not document analysis.",
+      "Google Workspace with Gemini helps with productivity but isn't specialized for multi-document research.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q38",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A grocery store chain has data in several internal systems like sales, inventory, and marketing. Employees waste time searching these systems for information on product performance, stock, and campaign effectiveness. They need a central way to easily access and understand data across these systems for better decisions and efficiency. Which Google Cloud offering should they use?",
+    options: [
+      "Google Workspace with Gemini (Productivity apps)",
+      "Gemini Enterprise (Custom agent workspace)",
+      "Vertex AI Search (Enterprise Agent Search)",
+      "Conversational Agents (Contact center chatbots)"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) provides enterprise search capabilities that can connect to multiple internal data sources and provide unified search with AI-powered understanding across all systems.",
+    whyOthersWrong: [
+      "Google Workspace with Gemini is for productivity tools, not enterprise data search.",
+      "Gemini Enterprise is for employee productivity, not cross-system data search.",
+      "Conversational Agents are for customer interactions, not internal data search.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q39",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A tech company has separate teams using different tools for their machine learning projects, causing duplicated work and scaling issues. They need a central platform to manage all their AI development, deployment, and monitoring efficiently. Which Google Cloud offering should they use?",
+    options: [
+      "Cloud Functions (Event-driven serverless functions)",
+      "Vertex AI (Gemini Enterprise Agent Platform)",
+      "Gemini Enterprise (Knowledge worker portal)",
+      "BigQuery (Serverless SQL analytics warehouse)"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Vertex AI (Gemini Enterprise Agent Platform) is Google's unified ML platform that provides centralized tools for AI development, training, deployment, and monitoring, eliminating fragmentation and duplication.",
+    whyOthersWrong: [
+      "Cloud Functions is for serverless computing, not ML management.",
+      "Gemini Enterprise is for end-user productivity, not ML development.",
+      "BigQuery is for data analytics, not ML lifecycle management.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q40",
+    sectionId: "improve-output",
+    topicId: "grounding-rag",
+    question:
+      "A software company's AI chatbot struggles to answer customer questions about recently released features because this information is not in its original training data. Customers are getting inaccurate answers, increasing support agent workload. The company wants the chatbot to use the latest product documentation to give accurate, up-to-date responses without retraining the entire model. Which technique should they use?",
+    options: [
+      "Supervised fine-tuning (SFT)",
+      "Prompt engineering (Zero-shot)",
+      "Retrieval-augmented generation (RAG)",
+      "Human-in-the-loop (HITL)"
+    ],
+    correctIndex: 2,
+    explanation:
+      "RAG connects the model to external data sources (like product documentation) at query time, enabling accurate, up-to-date responses without expensive model retraining.",
+    whyOthersWrong: [
+      "Fine-tuning requires retraining, which the company wants to avoid.",
+      "Prompt engineering cannot add new factual information the model doesn't have.",
+      "HITL is for human oversight, not for adding new knowledge.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q41",
+    sectionId: "fundamentals",
+    topicId: "model-limitations",
+    question:
+      "A business analyst asks a generative AI model about the quarterly revenue of a small startup that recently entered the market. The model confidently provides a specific revenue figure and even mentions a supposed press release detailing the company's success. However, after further investigation, the analyst discovers that the startup has not yet released any financial reports, and no such press release exists. The information provided by the AI model is entirely fabricated despite sounding plausible. Which type of large language model limitation does this exemplify?",
+    options: [
+      "Bias",
+      "Knowledge cutoff",
+      "Data dependency",
+      "Hallucinations"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Hallucinations occur when the model generates plausible-sounding but fabricated information. The model invented a revenue figure and press release that don't exist.",
+    whyOthersWrong: [
+      "Bias is about systematic prejudice in outputs, not fabricated facts.",
+      "Knowledge cutoff is about temporal limits, but the issue here is made-up information.",
+      "Data dependency refers to reliance on training data quality, not fabrication.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q42",
+    sectionId: "improve-output",
+    topicId: "grounding-rag",
+    question:
+      "A generative AI tool that answers employee policy questions is providing outdated and inaccurate information, causing confusion. The company wants the tool to give reliable answers based on the latest official documents. What should the organization do?",
+    options: [
+      "Fine-tune the underlying language model with a broader dataset of general knowledge",
+      "Increase the temperature setting of the language model",
+      "Implement grounding techniques",
+      "Reduce the token count parameter"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Grounding connects the model to authoritative data sources (like policy documents), ensuring responses are based on current, official information rather than potentially outdated training data.",
+    whyOthersWrong: [
+      "Fine-tuning with general knowledge doesn't guarantee current policy information.",
+      "Temperature affects creativity/randomness, not accuracy.",
+      "Token count affects response length, not accuracy.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q43",
+    sectionId: "fundamentals",
+    topicId: "gemini-vs-gemma",
+    question:
+      "A sales team wants to create dynamic and personalized video pitches for potential clients. They receive client information in various formats and need an AI model that can transform this information into engaging video content tailored to each client's specific needs and challenges. Which Google model should they use?",
+    options: [
+      "Gemma",
+      "Gemini",
+      "Imagen",
+      "Veo"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Veo is Google's video generation model, designed to create videos from text and other inputs. It's the right choice for generating personalized video content.",
+    whyOthersWrong: [
+      "Gemma is a text model, not for video generation.",
+      "Gemini is multimodal but for understanding, not video generation.",
+      "Imagen generates images, not videos.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q44",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A growing retail company with fragmented phone, email, and basic website chat support needs a unified cloud solution. They require integrated communication channels, consistent customer experiences, and scalable support that ensures security and privacy. Which Google Cloud offering should they use?",
+    options: [
+      "Vertex AI Platform (Gemini Enterprise Agent Platform)",
+      "Google Cloud Contact Center as a Service",
+      "Conversational AI",
+      "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform)"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Google Cloud Contact Center as a Service (CCAI) provides an integrated solution for unifying communication channels (phone, email, chat) with AI-powered capabilities and enterprise security.",
+    whyOthersWrong: [
+      "Vertex AI Platform (Gemini Enterprise Agent Platform) is for ML development, not contact center operations.",
+      "Conversational AI is a component, not a complete contact center solution.",
+      "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) is for enterprise search, not customer support operations.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q45",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "An organization is seeking to improve how its employees access and use internal company information scattered across various systems. They want to provide their knowledge workers with tools that can understand and use this data to enhance productivity and decision-making. What is a key benefit of using Gemini Enterprise in this scenario?",
+    options: [
+      "Gemini Enterprise primarily focuses on enhancing external customer engagement through public-facing AI chatbots, automated voice portals, and marketing outreach.",
+      "Gemini Enterprise directly manages the underlying compute infrastructure, network routing, and accelerator hardware required for custom foundation model training.",
+      "Gemini Enterprise allows employees to find and use internal information more easily by creating custom AI agents that can access and understand data from various enterprise sources.",
+      "Gemini Enterprise is mainly designed for building, tuning, and deploying custom predictive machine learning models over structured relational SQL data tables."
+    ],
+    correctIndex: 2,
+    explanation:
+      "Gemini Enterprise enables employees to access and leverage internal company data through AI-powered tools and custom agents that can understand enterprise data sources.",
+    whyOthersWrong: [
+      "Gemini Enterprise is for internal productivity, not external customer chatbots.",
+      "It doesn't manage infrastructure; that's handled by GCP.",
+      "It's for productivity and information access, not custom ML model development.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q46",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question: "What is reinforcement learning?",
+    options: [
+      "Learning from labeled data with correct output pairs",
+      "Learning by identifying patterns in unlabeled data",
+      "Learning through interaction and feedback",
+      "Learning by training on vast data to generate new content"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Reinforcement learning is a paradigm where an agent learns by interacting with an environment and receiving feedback (rewards or penalties) based on its actions.",
+    whyOthersWrong: [
+      "Learning from labeled pairs describes supervised learning.",
+      "Finding patterns in unlabeled data describes unsupervised learning.",
+      "Training on vast data for generation describes generative AI/foundation models.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q47",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "A company is developing a system to automatically categorize customer support emails. They have a collection of thousands of past emails, and each email has been manually reviewed and tagged with a category such as 'Billing Inquiry,' 'Technical Support,' or 'Feature Request.' What type of data is this?",
+    options: [
+      "Unlabeled data",
+      "Labeled data",
+      "Structured data",
+      "Raw data"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Labeled data consists of examples that have been tagged with the correct answer or category. The emails with manual category tags are labeled data.",
+    whyOthersWrong: [
+      "Unlabeled data lacks the category tags these emails have.",
+      "Structured data refers to format (tables, schemas), not whether it's labeled.",
+      "Raw data is unprocessed; these emails have been reviewed and tagged.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q48",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question: "What is the definition of a generative AI model?",
+    options: [
+      "A fixed set of handwritten rules and decision guidelines programmed to evaluate data.",
+      "A complex algorithm trained on vast amounts of data to learn patterns and relationships",
+      "A cloud software tool used for managing and optimizing large enterprise SQL databases.",
+      "A physical hardware processor chip specifically designed to accelerate AI workloads."
+    ],
+    correctIndex: 1,
+    explanation:
+      "A generative AI model is a complex algorithm trained on vast datasets to learn patterns, relationships, and structures, enabling it to generate new content.",
+    whyOthersWrong: [
+      "Physical hardware is infrastructure, not the model itself.",
+      "The UI is for interaction, separate from the model.",
+      "Rules and guidelines are governance, not the model definition.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q49",
+    sectionId: "google-cloud-offerings",
+    topicId: "agents-applications",
+    question:
+      "A video game company created a virtual reality game with virtual characters that can interact with users in a more natural and intuitive way by using gestures and facial expressions to communicate. What type of agent is this?",
+    options: [
+      "Creative agent",
+      "Workflow agent",
+      "Virtual assistant agent",
+      "Conversational agent"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Conversational agents are designed for natural, interactive communication with users. Characters using gestures and expressions for communication are conversational agents.",
+    whyOthersWrong: [
+      "Creative agents focus on content generation, not interaction.",
+      "Workflow agents automate business processes.",
+      "Virtual assistant agents help with tasks, but the focus here is on natural conversation.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q50",
+    sectionId: "google-cloud-offerings",
+    topicId: "agents-applications",
+    question:
+      "A software company has developers who need to write, review, debug, and generate code from natural language descriptions by using generative AI. What type of agent is this?",
+    options: [
+      "Data analysis agent",
+      "Workflow agent",
+      "Data agent",
+      "Code agent"
+    ],
+    correctIndex: 3,
+    explanation:
+      "A code agent is specialized for software development tasks like writing, reviewing, debugging, and generating code from natural language. This describes exactly what the developers need.",
+    whyOthersWrong: [
+      "Data analysis agents focus on analyzing data, not code.",
+      "Workflow agents automate business processes, not coding tasks.",
+      "Data agents work with data retrieval and manipulation, not code generation.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q51",
+    sectionId: "fundamentals",
+    topicId: "gemini-vs-gemma",
+    question:
+      "A research scientist wants to use Veo to visualize live, fluctuating data streams on a real-time dashboard. Why would Veo be a poor choice for this particular task?",
+    options: [
+      "Veo generates videos from static inputs like text or images and cannot process or dynamically visualize live data",
+      "Veo lacks the specialized scientific chart rendering styles needed for accurate real-time data representation",
+      "Veo requires excessive dedicated GPU compute resources for continuous real-time dashboard rendering workflows",
+      "Veo is designed strictly for short-form marketing clips rather than continuous, long-duration live data displays"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Veo is designed to generate videos from static inputs (text or images), not to process or display live, dynamic data streams. It's not a real-time visualization tool.",
+    whyOthersWrong: [
+      "While visualization styles may be limited, the core issue is inability to handle live data.",
+      "Computational resources aren't the primary limitation.",
+      "Video duration isn't the main issue; it's the inability to process live data.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q52",
+    sectionId: "fundamentals",
+    topicId: "gemini-vs-gemma",
+    question:
+      "A company sells custom-designed phone cases on their website. How should Imagen be effectively used?",
+    options: [
+      "To generate realistic images of phone cases on devices from text descriptions of designs",
+      "To analyze historical customer feedback and identify popular phone case design trends",
+      "To forecast future demand for different phone case designs based on past sales data",
+      "To transcribe customer audio feedback on early prototypes of phone case designs"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Imagen is a text-to-image model designed to generate photorealistic images from text descriptions. Generating product images from design descriptions is its core use case.",
+    whyOthersWrong: [
+      "Analyzing feedback requires NLP, not image generation.",
+      "Demand prediction requires ML forecasting, not image generation.",
+      "Audio transcription requires speech-to-text, not image generation.",
+    ],
+    difficulty: "easy",
+    isSampleExam: true,
+  },
+  {
+    id: "q53",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A company lacks extensive in-house machine learning and AI expertise. How does Google Cloud democratize AI?",
+    options: [
+      "By offering exclusive access to its most powerful foundation models primarily for high-spending enterprise clients",
+      "By providing fully automated AI solutions that require no configuration or technical input from any team",
+      "By providing a comprehensive AI platform with low-code/no-code tools, pre-trained models, and easy-to-use APIs",
+      "By offering free custom AI model development, hosting, and ongoing maintenance for all commercial businesses"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Google Cloud democratizes AI through accessible tools like Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) (low-code), pre-trained models via Model Garden, and simple APIs that don't require deep ML expertise.",
+    whyOthersWrong: [
+      "Google Cloud's approach is inclusive, not exclusive to high spenders.",
+      "Some technical input is still required; it's not fully automated.",
+      "Google doesn't offer free custom development for all businesses.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q54",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-vs-google-ai-studio",
+    question:
+      "A marketing team is brainstorming creative ideas for a new social media campaign. They want to quickly generate various taglines and initial post drafts to explore different angles and messaging options. They need a Google Cloud prebuilt generative AI tool without additional setup that allows for rapid content creation and experimentation. What should the team do?",
+    options: [
+      "Use NotebookLM to upload past successful marketing campaigns and analyze their core strategic elements.",
+      "Use Gemini for Google Workspace within Google Slides to structure a full campaign strategy deck.",
+      "Use the Gemini app to create taglines and social media post drafts that align with their campaign goals and target audience",
+      "Create a custom Gem in Gemini Advanced preloaded with brand guidelines and target audience profiles."
+    ],
+    correctIndex: 2,
+    explanation:
+      "The Gemini app provides quick, no-setup access to generative AI for creative tasks like brainstorming taglines and drafting social media content.",
+    whyOthersWrong: [
+      "NotebookLM is for document analysis, not quick creative brainstorming.",
+      "Google Slides with Gemini is for presentations, not rapid content generation.",
+      "Creating a custom Gem requires additional setup; they want no additional setup.",
+    ],
+    difficulty: "medium",
+    isSampleExam: true,
+  },
+  {
+    id: "q55",
+    sectionId: "improve-output",
+    topicId: "fine-tuning-approaches",
+    question:
+      "A healthcare company has a large language model that performs well on general medical queries but struggles with their specific internal medical coding system. They have a dataset of 10,000 correctly coded patient records. The company wants to adapt the model to accurately use their internal coding system while maintaining its general medical knowledge. Which approach should they use?",
+    options: [
+      "Supervised fine-tuning with their internal coding dataset",
+      "Increasing the model temperature sampling parameter",
+      "Using prompt engineering with few-shot examples",
+      "Switching to a larger general pre-trained model"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Supervised fine-tuning adapts the model to domain-specific tasks (like internal coding) by training on labeled examples while preserving the model's general capabilities.",
+    whyOthersWrong: [
+      "Temperature affects randomness/creativity, not task-specific knowledge.",
+      "Few-shot prompting can help but won't teach complex domain-specific rules as effectively as fine-tuning with 10,000 examples.",
+      "A larger model won't automatically know the internal coding system.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q56",
+    sectionId: "improve-output",
+    topicId: "evaluation-methods",
+    question:
+      "A company deployed a customer service chatbot that generates responses to product inquiries. They want to measure how well the chatbot's responses match the quality and content of their expert customer service representatives' answers to the same questions. Which evaluation metric should they use?",
+    options: [
+      "BLEU score",
+      "Perplexity",
+      "F1 score",
+      "Temperature"
+    ],
+    correctIndex: 0,
+    explanation:
+      "BLEU (Bilingual Evaluation Understudy) measures how similar generated text is to reference text, making it suitable for comparing chatbot responses to expert answers.",
+    whyOthersWrong: [
+      "Perplexity measures how well a model predicts text, not similarity to reference answers.",
+      "F1 score is for classification tasks, not text generation quality.",
+      "Temperature is a generation parameter, not an evaluation metric.",
+    ],
+    difficulty: "hard",
+  },
+  {
+    id: "q57",
+    sectionId: "improve-output",
+    topicId: "sampling-parameters",
+    question:
+      "A legal firm uses a language model to draft standard contract clauses. They need the output to be highly consistent and predictable, using well-established legal language with minimal variation. Which temperature setting should they use?",
+    options: [
+      "Temperature = 0.0 (deterministic)",
+      "Temperature = 0.5 (moderate)",
+      "Temperature = 1.0 (balanced)",
+      "Temperature = 2.0 (creative)"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Low temperature (close to 0) makes the model deterministic and consistent, choosing the most likely tokens. This is ideal for predictable, standardized outputs like legal clauses.",
+    whyOthersWrong: [
+      "Moderate temperature introduces some randomness, reducing consistency.",
+      "High temperature increases creativity and variation, which is undesirable for legal documents.",
+      "Very high temperature produces highly random, unpredictable outputs unsuitable for legal work.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q58",
+    sectionId: "improve-output",
+    topicId: "evaluation-methods",
+    question:
+      "A news organization built a generative AI system to create article summaries. They want to measure how well their model's summaries capture the essential information from the original articles compared to summaries written by professional editors. They have a test set of 1,000 articles with editor-written summaries. What evaluation approach should they use?",
+    options: [
+      "Compare BLEU scores against editor summaries",
+      "Measure the model inference latency and token throughput",
+      "Count the total words in generated summaries",
+      "Check if summaries contain the article title"
+    ],
+    correctIndex: 0,
+    explanation:
+      "BLEU score measures how closely generated text matches reference text (editor summaries), making it appropriate for evaluating summary quality against human-written benchmarks.",
+    whyOthersWrong: [
+      "Inference speed is a performance metric, not a quality metric.",
+      "Word count doesn't indicate quality or accuracy of content.",
+      "Checking for the title doesn't measure if the summary captures essential information.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q59",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "A data analyst at a logistics company is reviewing time-series GPS and engine sensor data collected from a fleet of delivery trucks. No labels are available, but the analyst wants to detect patterns, unusual behavior, and natural groupings in the data. What type of machine learning is most appropriate?",
+    options: [
+      "Unsupervised learning",
+      "Computer vision modeling",
+      "Reinforcement learning",
+      "Semi-supervised learning"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Unsupervised learning is used when the dataset lacks labels and the goal is to discover hidden patterns, groupings, or anomalies. In this case, clustering or anomaly detection techniques can help identify unusual truck behavior or route performance without requiring pre-labeled data.",
+    whyOthersWrong: [
+      "Computer vision focuses on image data, not time-series sensor data.",
+      "Reinforcement learning is based on actions and rewards, and isn't suitable for static pattern detection.",
+      "Semi-supervised learning requires at least some labeled data, which is not available here.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q60",
+    sectionId: "google-cloud-offerings",
+    topicId: "agents-applications",
+    question:
+      "A biomedical lab wants to reduce the manual effort spent reviewing clinical trial documents by enabling researchers to ask natural language questions and receive summarized answers. The solution should require minimal coding. What should the team use?",
+    options: [
+      "Use Vertex AI Agent Builder to create a custom AI agent.",
+      "Use Cloud Vision API to extract diagrams from the files.",
+      "Use Gemini for Workspace for AI document editing.",
+      "Use BigQuery ML to summarize based on word frequency."
+    ],
+    correctIndex: 0,
+    explanation:
+      "Vertex AI (Gemini Enterprise Agent Platform) Agent Builder enables teams to create conversational agents that can access, understand, and summarize enterprise data—such as research papers—using natural language. It's designed for low-code development and is well-suited for R&D environments.",
+    whyOthersWrong: [
+      "Cloud Vision API extracts visual content, not textual summaries or answers.",
+      "Gemini for Workspace enhances productivity tools like Docs and Sheets, but doesn't enable custom agent creation or document querying.",
+      "BigQuery ML can analyze patterns but does not generate conversational summaries or support agent workflows.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q61",
+    sectionId: "business-strategies",
+    topicId: "data-quality",
+    question:
+      "A retail company's data engineer is building a generative-AI pipeline to analyze thousands of free-form customer emails and social media posts about recent product launches. The messages vary widely in length, tone, and structure. Which best classifies the message content?",
+    options: [
+      "Structured data",
+      "Semi-structured data",
+      "Unstructured data",
+      "Time-series data"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Free-form natural-language text doesn't follow a fixed schema: sentences vary in length, grammar, tone, and layout. Even if platform APIs add metadata (timestamps, usernames), the message body itself remains unstructured.",
+    whyOthersWrong: [
+      "Structured data fits neatly into predefined fields (e.g., a table with columns like region, age, rating). The messages described are not in a consistent, columnar format.",
+      "Semi-structured data (e.g., JSON, XML, logs) has consistent keys/tags but flexible values. While a social post may arrive in a JSON envelope, the content you're analyzing (free-text) is still unstructured.",
+      "Time-series focuses on measurements indexed by time at regular intervals (prices, sensor readings). Although messages have timestamps, their primary nature is textual content, not time-indexed measurements.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q62",
+    sectionId: "google-cloud-offerings",
+    topicId: "security-services",
+    question:
+      "A data science team is deploying multiple gen AI solutions and needs a central tool to monitor vulnerabilities, misconfigurations, and threats across their cloud environment. What should they use?",
+    options: [
+      "Cloud Asset Inventory",
+      "Identity-Aware Proxy",
+      "Cloud Logging",
+      "Security Command Center"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Security Command Center offers a unified view of security risks, vulnerabilities, and threats across Google Cloud resources, including AI workloads. It helps ensure secure deployment and monitoring of generative AI models at scale.",
+    whyOthersWrong: [
+      "Cloud Asset Inventory helps track resources, not monitor security posture.",
+      "Identity-Aware Proxy controls access, not overall cloud security visibility.",
+      "Cloud Logging collects logs but does not provide centralized threat visibility.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q63",
+    sectionId: "improve-output",
+    topicId: "grounding-rag",
+    question:
+      "A financial services company is building an AI assistant to help analysts answer client questions. It must only respond using the company's internal policy documents. What should the company implement?",
+    options: [
+      "Use few-shot prompting.",
+      "Adjust the top-p parameter.",
+      "Ground with internal docs.",
+      "Fine-tune on external data."
+    ],
+    correctIndex: 2,
+    explanation:
+      "Grounding ensures the model only pulls information from the company's internal sources, avoiding hallucinations and maintaining accuracy. This is key for compliance-sensitive industries like finance.",
+    whyOthersWrong: [
+      "Few-shot prompting helps with formatting, not content control.",
+      "Top-p controls randomness, not data source.",
+      "Fine-tuning on external data increases risk of untrusted output.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q64",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "A machine learning engineer is explaining the role of generative AI in a company meeting. She states that gen AI models are designed to create new outputs—such as text, images, or code—based on learned data patterns. What accurately describes a generative AI model?",
+    options: [
+      "A browser-based tool that lets users prompt and query an AI system",
+      "A compliance checklist for validating ethical use of generative technologies",
+      "A complex algorithm trained on vast amounts of data to learn patterns and relationships",
+      "A hardware system designed to accelerate inference workloads for neural networks"
+    ],
+    correctIndex: 2,
+    explanation:
+      "A generative AI model is a type of machine learning model trained on large datasets to learn the underlying patterns in data and generate new, original outputs. It can create human-like content such as natural language, images, audio, and more using these learned representations.",
+    whyOthersWrong: [
+      "A browser-based tool is an interface to interact with gen AI but does not define what the model is.",
+      "A compliance checklist addresses governance and responsible use but is not the definition of the model itself.",
+      "While hardware accelerates model operations, it is not the model and does not describe the algorithmic nature of generative AI.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q65",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "A data scientist at a hospital is deploying a gen AI model to help radiologists identify anomalies in imaging results. To ensure the solution aligns with responsible AI principles and earns clinician trust, which consideration is most essential?",
+    options: [
+      "Allowing the model to override clinician judgment for faster decisions",
+      "Optimizing the model primarily for novel and creative diagnoses",
+      "Ensuring the system provides explanations for its recommendations",
+      "Avoiding visibility into the model's internal logic to simplify compliance"
+    ],
+    correctIndex: 2,
+    explanation:
+      "In high-stakes fields like healthcare, explainability helps professionals understand and trust AI outputs. Transparent insights into how the model arrived at its suggestions are vital for ethical use, informed decision-making, and regulatory compliance.",
+    whyOthersWrong: [
+      "Removing human oversight can jeopardize patient safety and violates key principles of responsible AI.",
+      "While creativity has value in some applications, medical AI systems must prioritize accuracy, consistency, and traceability over novelty.",
+      "Hiding model logic limits accountability and contradicts industry best practices and regulations.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q66",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "An AI product manager at a logistics firm is exploring the use of large language models (LLMs) to improve customer communication and automate responses to shipment queries. What is a core capability that makes LLMs suitable for this task?",
+    options: [
+      "LLMs train on vast datasets, enabling broad language understanding across tasks.",
+      "LLMs rely on small, curated datasets for better precision in niche scenarios.",
+      "LLMs specialize in mathematical solving without needing real-world examples.",
+      "LLMs self-optimize their weights over time without fine-tuning or prompts."
+    ],
+    correctIndex: 0,
+    explanation:
+      "LLMs are designed to generalize across a wide range of inputs by learning from massive and diverse datasets. This gives them the ability to understand nuanced language, follow context across turns, and perform well on a variety of tasks without domain-specific fine-tuning.",
+    whyOthersWrong: [
+      "Small, curated datasets are useful for fine-tuning, but LLMs need broad pretraining to generalize.",
+      "While LLMs can support reasoning, they do not inherently specialize in technical or mathematical problem solving.",
+      "LLMs do not self-optimize; they require explicit retraining or prompting strategies to improve behavior.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q67",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "A data scientist at a retail analytics firm wants to uncover meaningful groupings in customer behavior without using predefined labels. The goal is to understand how different types of customers interact with the store across various regions and products. What type of machine learning approach best fits this scenario?",
+    options: [
+      "Predicting which users are likely to return items using past return data",
+      "Analyzing transaction clusters to find natural segments in customer behavior",
+      "Training a sentiment model using labeled product review scores",
+      "Generating next-quarter revenue forecasts using past performance and ad spend"
+    ],
+    correctIndex: 1,
+    explanation:
+      "This is an example of unsupervised learning, where the system detects patterns and groups (clusters) in data without needing labeled outcomes. It is commonly used for customer segmentation, anomaly detection, and market basket analysis.",
+    whyOthersWrong: [
+      "Predicting return behavior based on past data is a classic supervised learning task, requiring labeled input-output pairs.",
+      "Training a model on labeled review scores is supervised learning, which uses predefined categories to guide prediction.",
+      "Revenue forecasting uses historical labeled data to predict future values, which falls under supervised regression models.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q68",
+    sectionId: "improve-output",
+    topicId: "grounding-rag",
+    question:
+      "A data scientist at a publishing company is using an LLM to answer customer inquiries about newly released books. However, the model returns outdated information due to its training cutoff. What should the team implement to fix this issue?",
+    options: [
+      "Set the model temperature parameter to zero for deterministic token predictions.",
+      "Retrain the base foundation model from scratch using historical publishing data.",
+      "RAG enables the LLM to retrieve relevant and up-to-date information from knowledge sources.",
+      "Deploy a smaller, faster model variant with lower parameter counts for quicker replies."
+    ],
+    correctIndex: 2,
+    explanation:
+      "Retrieval-augmented generation (RAG) solves the knowledge cutoff limitation by retrieving recent, external documents at inference time. This allows the model to generate responses based on current, verified content instead of outdated internal knowledge.",
+    whyOthersWrong: [
+      "Auto-labeling helps with classification tasks but doesn't inject live data into generation.",
+      "Reducing token count may improve efficiency but doesn't solve accuracy issues caused by outdated knowledge.",
+      "Creativity settings like temperature do not influence factual grounding or data freshness.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q69",
+    sectionId: "google-cloud-offerings",
+    topicId: "agents-applications",
+    question:
+      "A customer support engineer is deploying tools to help live agents respond more efficiently during active support calls. The goal is to surface real-time suggestions based on conversation context. Which Google Cloud solution should be used?",
+    options: [
+      "Contact Center AI provides omnichannel routing and CRM integration for automated support.",
+      "Conversation Insights generates post-call summaries and team-wide customer sentiment trends.",
+      "Agent Assist provides real-time assistance and recommended replies during live customer conversations.",
+      "Dialogflow CX is used to design and deploy virtual chatbots for self-service support."
+    ],
+    correctIndex: 2,
+    explanation:
+      "Agent Assist enhances live customer-agent interactions by delivering AI-generated suggestions, knowledge articles, and recommended responses in real time, improving efficiency and customer experience.",
+    whyOthersWrong: [
+      "Contact Center AI includes infrastructure and routing but does not offer real-time agent guidance.",
+      "Conversation Insights focuses on analytics and summaries after interactions, not real-time help.",
+      "Dialogflow CX supports virtual agent development but is not designed to assist live agents directly.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q70",
+    sectionId: "fundamentals",
+    topicId: "agents-applications",
+    question:
+      "A game development studio wants to help its engineers accelerate feature implementation by generating Unity or C# scripts from plain English descriptions. The AI assistant should also suggest improvements, detect bugs, and refactor code as needed. What type of agent should they use?",
+    options: [
+      "Workflow automation agent",
+      "Language translation agent",
+      "Data ingestion agent",
+      "Code agent"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Code agents are specialized generative AI agents designed to assist with writing, reviewing, debugging, and transforming natural language into source code. They improve developer productivity by automating coding tasks and ensuring consistency.",
+    whyOthersWrong: [
+      "Workflow automation agents handle process coordination or repetitive task execution rather than assisting with software development tasks.",
+      "Language translation agents are used to convert content between human languages, not programming languages or development workflows.",
+      "Data ingestion agents focus on collecting, formatting, and preparing data—not working with or generating code.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q71",
+    sectionId: "improve-output",
+    topicId: "prompting-techniques",
+    question:
+      "A retail company wants to ensure its generative AI assistant consistently communicates in the company's brand voice. Which technique would best help enforce alignment with the company's tone and communication style?",
+    options: [
+      "Switching to an open-source LLM with no prebuilt personality",
+      "Embedding product catalog data into the model weights",
+      "Increasing the top-k sampling value during generation",
+      "Role prompting"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Role prompting guides the model to adopt a specific persona or communication style by explicitly instructing it to respond as a defined role (e.g., a brand representative). This technique helps align output tone and behavior with the company's voice.",
+    whyOthersWrong: [
+      "Switching models without guidance on prompt strategy won't ensure consistency in tone or compliance with brand standards.",
+      "Embedding product data may improve factual accuracy but does not affect tone or voice alignment.",
+      "Increasing top-k expands the randomness of responses, which risks inconsistency rather than enforcing brand alignment.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q72",
+    sectionId: "google-cloud-offerings",
+    topicId: "gemini-vs-gemma",
+    question:
+      "A marketing engineer at a digital agency is tasked with generating custom promotional videos based on input briefs that include customer segments, value props, and campaign goals. The team wants an AI model that can generate high-quality videos that align with each brief. Which model should they use?",
+    options: [
+      "Imagen",
+      "Gemma",
+      "Gemini",
+      "Veo"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Veo is Google's video generation foundation model that creates high-quality, dynamic video content from text and other multimodal inputs. It supports customized and engaging video generation suitable for marketing, storytelling, and sales purposes.",
+    whyOthersWrong: [
+      "Imagen is designed for generating photorealistic images from text but does not support full video generation.",
+      "Gemma is an open model family designed for lightweight and fine-tuned text generation tasks, not multimedia or video output.",
+      "Gemini is a multimodal model suited for text, image, code, and audio tasks, but not optimized for video generation.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q73",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A machine learning engineer at a healthcare startup notices that different teams are independently training models, storing datasets in separate environments, and using inconsistent evaluation methods. The organization wants a unified platform to streamline model development, training, deployment, and monitoring. What should they adopt?",
+    options: [
+      "Cloud Run (Managed serverless container platform)",
+      "Gemini in Google Sheets (Spreadsheet AI assistant)",
+      "Vertex AI (Gemini Enterprise Agent Platform)",
+      "Google Cloud Pub/Sub (Asynchronous messaging bus)"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Vertex AI (Gemini Enterprise Agent Platform) offers a comprehensive platform to unify the AI lifecycle—including training, tuning, deploying, and monitoring ML models. It reduces redundancy, promotes collaboration across teams, and supports both custom and foundation models with scalable MLOps capabilities.",
+    whyOthersWrong: [
+      "Cloud Run is for deploying containerized applications but does not manage the full AI/ML workflow.",
+      "Gemini in Google Sheets provides assistance within spreadsheets but isn't suitable for managing enterprise AI pipelines.",
+      "Pub/Sub is a messaging service that supports event-driven architecture but doesn't support end-to-end AI model development and deployment.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q74",
+    sectionId: "improve-output",
+    topicId: "sampling-parameters",
+    question:
+      "A marketing analyst at a media company is configuring a generative AI tool to write promotional email content. They want the language to be creative and engaging without becoming incoherent or irrelevant. Which model sampling parameter should they focus on adjusting to best balance randomness and quality?",
+    options: [
+      "Token penalty",
+      "Stop sequence",
+      "Temperature",
+      "Model version"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Adjusting the temperature parameter directly influences the randomness of model outputs. A moderate temperature (e.g., 0.7) encourages diverse, imaginative responses while maintaining coherence, making it ideal for creative tasks like marketing copy.",
+    whyOthersWrong: [
+      "Token penalty is used to discourage repetition, not to balance creativity versus coherence.",
+      "Stop sequences define where the output should end but don't affect creativity or diversity of the response.",
+      "Choosing a different model version might affect performance or features, but it does not specifically tune output diversity or control creativity.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q75",
+    sectionId: "fundamentals",
+    topicId: "model-limitations",
+    question:
+      "A data analyst at a fintech firm asks a generative AI assistant for the recent funding amount of a stealth-mode startup. The model replies with a specific figure and attributes it to a major financial outlet. After checking, the analyst realizes no such funding event or article exists. What does this behavior indicate about the model?",
+    options: [
+      "Hallucinations",
+      "Low context awareness",
+      "Outdated training data",
+      "Training bias"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Hallucinations occur when a generative AI model fabricates plausible-sounding but false or unverifiable information. This is a known limitation of LLMs, especially when answering confidently about topics not grounded in its training data or external sources.",
+    whyOthersWrong: [
+      "Low context awareness would lead to vague or irrelevant answers, not confidently false ones.",
+      "Outdated training data refers to the knowledge cutoff issue, but this scenario is about invented information rather than missing it.",
+      "Training bias refers to systematic skew or prejudice in the model's output, not the generation of false facts.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q76",
+    sectionId: "fundamentals",
+    topicId: "agents-applications",
+    question:
+      "An education-focused startup hires an AI engineer to build an intelligent tutoring system that can evaluate learners' understanding, deliver adaptive exercises, guide lesson progression, and monitor performance analytics. Which type of AI solution is most appropriate to power this experience?",
+    options: [
+      "Customized learning agent",
+      "Basic rule-based chatbot embedded in a learning portal",
+      "Large-scale text summarization model",
+      "Pretrained model used for generalized content classification"
+    ],
+    correctIndex: 0,
+    explanation:
+      "A customized learning agent integrates multiple capabilities—such as knowledge assessment, lesson sequencing, personalized recommendations, and real-time feedback—making it ideal for adaptive, AI-powered education platforms. These agents are tailored to respond dynamically based on user interaction and performance.",
+    whyOthersWrong: [
+      "Rule-based chatbots provide limited functionality and do not support deep personalization or autonomous lesson delivery.",
+      "While summarization models are useful for condensing text, they lack the interactive, adaptive logic needed for personalized instruction and tracking.",
+      "A generalized content classification model can label content, but it cannot drive the end-to-end learning flow or assess student progress effectively.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q77",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "A retail enterprise is building an AI-powered virtual assistant that supports product troubleshooting and complex account inquiries for both new and returning customers. The assistant must remember prior parts of the conversation to provide accurate and coherent responses. Which capability should the development team prioritize when selecting a foundation model?",
+    options: [
+      "The model's ability to synthesize tabular data",
+      "The model's compatibility with image captioning tasks",
+      "The model's context window size",
+      "The model's licensing terms for commercial resale"
+    ],
+    correctIndex: 2,
+    explanation:
+      "A model's context window size determines how much information it can retain and reason over in a single interaction. For complex and multi-turn conversations like customer support, a larger context window enables the model to track prior queries and responses for more coherent dialogue.",
+    whyOthersWrong: [
+      "Tabular data synthesis is more relevant to analytics and structured data processing, not chatbot comprehension.",
+      "Image captioning is useful for vision-related applications, not text-based customer service interactions.",
+      "Licensing terms affect usage rights but are not a functional capability tied to a chatbot's ability to understand customer queries.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q78",
+    sectionId: "improve-output",
+    topicId: "prompting-techniques",
+    question:
+      "A banking app team is building a virtual assistant that helps users manage transactions and view account history. The assistant must reference earlier parts of the conversation to respond accurately. What prompting technique should the team apply?",
+    options: [
+      "Use temperature tuning to keep responses more balanced and consistent.",
+      "Use keyword tagging to match user intents with static templates.",
+      "Use zero-shot prompting to minimize training data needs.",
+      "Use prompt chaining to maintain and pass context between turns."
+    ],
+    correctIndex: 3,
+    explanation:
+      "Prompt chaining links multiple prompts together, allowing the model to retain context from previous interactions. This technique is essential in scenarios like banking or customer support where earlier conversation history must influence later responses.",
+    whyOthersWrong: [
+      "Temperature tuning adjusts randomness, not conversational memory.",
+      "Keyword tagging helps with intent recognition but does not maintain dialogue continuity.",
+      "Zero-shot prompting gives quick answers without prior examples but doesn't preserve context.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q79",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "A data analyst at a logistics company is rolling out a generative AI tool that automatically recommends delivery routes based on historical performance and real-time factors. To maintain user trust in the AI's decisions, which responsible AI principle should be prioritized?",
+    options: [
+      "Reducing processing time by omitting context for each recommendation",
+      "Hiding decision logic to protect internal algorithms from users",
+      "Providing transparency and explainability about how decisions are made",
+      "Collecting excess route data to improve model creativity"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Transparency and explainability are critical for building trust in automated systems, especially when they influence real-world operations. By helping users understand how decisions are made, organizations can ensure accountability and foster confidence in AI outputs.",
+    whyOthersWrong: [
+      "Prioritizing speed at the expense of clarity can erode trust and introduce operational risk.",
+      "Hiding decision logic contradicts responsible AI principles and limits user oversight.",
+      "Gathering excessive or irrelevant data can raise privacy concerns and doesn't inherently improve user trust or model output quality.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q80",
+    sectionId: "google-cloud-offerings",
+    topicId: "gemini-vs-gemma",
+    question:
+      "A product designer at a consumer electronics company needs to generate realistic marketing images of new concept devices before they are physically manufactured. The visuals must be photorealistic and generated directly from product descriptions. What foundation model should be used?",
+    options: [
+      "Gemma",
+      "Chirp",
+      "Imagen",
+      "Gemini"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Imagen is Google's foundation model for high-quality text-to-image generation. It is optimized for producing photorealistic visuals from detailed descriptions, making it ideal for industries like design, advertising, and media where visual content needs to be produced at scale and low cost.",
+    whyOthersWrong: [
+      "Gemma is a lightweight open-source LLM used for text generation, not image creation.",
+      "Chirp is designed for speech-to-text and audio processing tasks.",
+      "Gemini is a multimodal foundation model but is not specialized for generating photorealistic images.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q81",
+    sectionId: "google-cloud-offerings",
+    topicId: "gemini-vs-gemma",
+    question:
+      "A freelance AI engineer is building a multilingual chatbot on a personal laptop and needs a high-performance open-source model that can be fine-tuned locally. The solution must offer strong language understanding while being lightweight enough for limited compute environments. Which model family should they use?",
+    options: [
+      "Gemini",
+      "Imagen",
+      "Gemma",
+      "Chirp"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Gemma is Google's open-source LLM family designed for local fine-tuning and deployment. It is lightweight, optimized for performance on limited hardware, and ideal for developers or researchers building prototypes without needing large cloud resources.",
+    whyOthersWrong: [
+      "Gemini is a powerful, multimodal foundation model but is not open-source or lightweight for local development.",
+      "Imagen is for text-to-image generation, not natural language understanding or chatbot development.",
+      "Chirp is related to speech-to-text tasks, not language generation or chatbot use cases.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q82",
+    sectionId: "fundamentals",
+    topicId: "agents-applications",
+    question:
+      "A financial services firm is developing a generative AI agent to handle regulatory reporting. The agent must access internal systems, analyze data, and take action based on compliance rules. What is the core function of an AI agent in this system?",
+    options: [
+      "To host and scale foundation models for faster data processing.",
+      "To act as a data lake for storing structured and unstructured business information.",
+      "To serve as a conversational interface between users and the AI model.",
+      "To be a smart system that can analyze, use tools, and make decisions to reach goals."
+    ],
+    correctIndex: 3,
+    explanation:
+      "In generative AI systems, agents are autonomous entities that combine reasoning, planning, and tool use to carry out tasks toward specific goals. They can interact with external tools and systems, making them ideal for automating complex workflows like compliance checks.",
+    whyOthersWrong: [
+      "Model hosting is a function of infrastructure, not agents.",
+      "Data lakes store information but do not include intelligence or decision-making.",
+      "A conversational interface allows interaction but lacks autonomous decision-making.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q83",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "A healthcare startup is deploying a generative AI tool to assist clinicians by summarizing patient records and suggesting follow-up actions. To support responsible AI use, what should the team prioritize to ensure accountability in decision-making?",
+    options: [
+      "Disable model output caching so clinicians manually re-enter every patient prompt.",
+      "Implement explainability features that help users understand how the system reaches its conclusions",
+      "Keep the model weights proprietary to prevent unauthorized external inspection.",
+      "Limit the tool to generating static summaries without suggesting clinical actions."
+    ],
+    correctIndex: 1,
+    explanation:
+      "Explainability is a key pillar of responsible AI and accountability. It allows users—especially in regulated domains like healthcare—to understand the reasoning behind AI outputs, enabling better trust, oversight, and informed decision-making.",
+    whyOthersWrong: [
+      "Opaqueness in AI decision-making undermines trust and fails to meet accountability or transparency standards.",
+      "Full automation without human oversight can lead to unsafe or unaccountable outcomes, especially in sensitive fields.",
+      "Prioritizing creativity without ensuring factual correctness is risky and irresponsible in use cases involving real-world consequences.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q84",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A data engineer at a transportation company wants employees to easily access insights spread across dispatch logs, maintenance reports, and customer feedback tools. Currently, staff must manually check each system, slowing response times. What should the engineer implement to unify data access across platforms using gen AI?",
+    options: [
+      "Google Cloud Vision (Image analysis & OCR API)",
+      "Gemini Code Assist (IDE developer coding copilot)",
+      "Gemini for Google Workspace (Docs, Gmail & Slides AI)",
+      "Vertex AI Search (Enterprise Agent Search)"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) enables organizations to connect and index multiple internal data sources and use generative AI to deliver relevant, context-aware search results across systems. It improves operational efficiency by offering a central access point for structured and unstructured information.",
+    whyOthersWrong: [
+      "Google Cloud Vision is used for image analysis and doesn't facilitate cross-system text-based data access.",
+      "Gemini Code Assist is intended for code generation and developer support, not enterprise search integration.",
+      "Gemini for Google Workspace improves productivity within Google apps but isn't designed to unify custom enterprise systems.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q85",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A support administrator at a telecom provider is tasked with improving customer service operations across live chat, email, and voice channels. The company wants to modernize its contact center using AI to ensure secure, seamless, and scalable interactions across all support methods. What Google Cloud offering should they use?",
+    options: [
+      "Vertex AI Platform (ML lifecycle)",
+      "Dialogflow CX (Conversational flows)",
+      "Google Cloud CCaaS (Contact center)",
+      "BigQuery Studio (SQL analytics)"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Google Cloud Contact Center AI (CCAI) offers a unified solution that integrates multiple communication channels with generative AI-powered automation. It enables secure, scalable, and consistent customer support while reducing operational overhead.",
+    whyOthersWrong: [
+      "Vertex AI Platform (Gemini Enterprise Agent Platform) is focused on the full ML lifecycle but is not designed for contact center operations or communication integration.",
+      "Dialogflow CX powers conversational interfaces but doesn't offer full contact center capabilities like telephony integration or omnichannel support.",
+      "BigQuery Studio is for data analytics and AI/ML development, not customer communication workflows.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q86",
+    sectionId: "business-strategies",
+    topicId: "cost-optimization",
+    question:
+      "An e-commerce data analyst proposes using multimodal search features—such as visual, voice, and text input—to help customers find products more easily. What is a primary business outcome of this strategy?",
+    options: [
+      "Improved customer engagement and product discovery driving sales.",
+      "Reduced time spent by employees tagging metadata for SEO.",
+      "Enhanced backend integration between inventory and catalogs.",
+      "Improved fraud detection for high-value product transactions."
+    ],
+    correctIndex: 0,
+    explanation:
+      "Multimodal search enhances how users interact with the catalog, making it easier to discover relevant products through intuitive inputs. This leads to better user experience, stronger engagement, and ultimately higher conversion and sales potential.",
+    whyOthersWrong: [
+      "While it may reduce reliance on keywords, multimodal search is not aimed at SEO tagging optimization.",
+      "Backend system integration is not directly improved by implementing multimodal search.",
+      "Fraud detection is unrelated to the user-facing search experience.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q87",
+    sectionId: "business-strategies",
+    topicId: "human-in-the-loop",
+    question:
+      "A media company is using generative AI to summarize customer reviews for its video streaming service. The summaries often miss subtle humor or exaggeration, leading to misrepresentation of the reviewer's tone. What should the team do to improve the accuracy of these summaries?",
+    options: [
+      "Apply few-shot prompting to shorten and simplify customer feedback.",
+      "Incorporate a human-in-the-loop process to review and refine outputs.",
+      "Lower the top-p value to reduce the randomness of generated summaries.",
+      "Fine-tune the model on factual news articles for tighter style control."
+    ],
+    correctIndex: 1,
+    explanation:
+      "A human-in-the-loop process allows humans to review, adjust, or approve AI-generated summaries, especially when interpreting tone, sarcasm, or subjective content. This approach helps maintain content accuracy and prevent misunderstandings in emotionally or culturally nuanced situations.",
+    whyOthersWrong: [
+      "Few-shot prompting supports instruction clarity but doesn't correct misread tone.",
+      "Lowering the top-p value may reduce variability but won't help with tone interpretation.",
+      "Fine-tuning on factual news reduces generalization ability for subjective content like reviews.",
+    ],
+    difficulty: "hard",
+  },
+  {
+    id: "q88",
+    sectionId: "google-cloud-offerings",
+    topicId: "grounding-rag",
+    question:
+      "A technical team at a legal firm wants to build a generative AI assistant that answers questions by referencing their internal legal documents, trusted third-party compliance sources, and Google's knowledge base. What does Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) enable them to do?",
+    options: [
+      "Generate search rankings based on law firm popularity and public sentiment.",
+      "Ground LLM responses with first-party data, third-party data, and Google's knowledge graph.",
+      "Index global legal case data from public legal websites to compare precedents.",
+      "Surface summaries using global content trends across regulatory blogs and forums."
+    ],
+    correctIndex: 1,
+    explanation:
+      "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) enables grounding of generative AI output using enterprise documents (first-party), trusted partner sources (third-party), and Google's knowledge graph. This allows for accurate, context-aware answers using authoritative data.",
+    whyOthersWrong: [
+      "Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) does not rank content by popularity or sentiment.",
+      "Indexing public legal websites is not a core function of Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform).",
+      "Summaries generated by Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) are grounded in configured sources, not global content trends.",
+    ],
+    difficulty: "hard",
+  },
+  {
+    id: "q89",
+    sectionId: "improve-output",
+    topicId: "grounding-rag",
+    question:
+      "A legal tech startup deploys a generative AI assistant to help law firms answer client questions about recent case rulings. The assistant is producing outdated or incomplete answers because it lacks access to recent court documents. The team wants a solution that allows the assistant to use current legal sources without retraining the model. What approach should they take?",
+    options: [
+      "Knowledge model distillation",
+      "Vector embedding visualization",
+      "Retrieval-augmented generation",
+      "Supervised data labeling"
+    ],
+    correctIndex: 2,
+    explanation:
+      "RAG combines a retrieval system with a generative model to dynamically fetch and incorporate relevant, up-to-date information at inference time. This allows the assistant to deliver more accurate and timely legal insights without retraining the base model.",
+    whyOthersWrong: [
+      "Model distillation is used to compress large models into smaller ones for efficiency but does not help the model access new information.",
+      "Embedding visualization is used for analyzing the model's understanding of relationships in data, not for improving response relevance.",
+      "Data labeling supports supervised learning tasks but does not allow live access to current external documents or databases.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q90",
+    sectionId: "business-strategies",
+    topicId: "data-quality",
+    question:
+      "A data scientist is launching a machine learning pipeline that collects live event logs from IoT devices and structured metadata from a relational database. What tools can support this data ingestion process?",
+    options: [
+      "Google Cloud offers services like Pub/Sub, Cloud SQL, and Cloud Storage.",
+      "Document AI pipelines are ideal for real-time structured and streaming data.",
+      "Gemini Advanced handles all forms of automated data intake.",
+      "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) is used to collect all project data types directly."
+    ],
+    correctIndex: 0,
+    explanation:
+      "Google Cloud provides scalable ingestion tools: Pub/Sub for real-time streaming, Cloud SQL for structured data, and Cloud Storage for object-based storage. These tools support different data modalities that commonly appear in ML projects.",
+    whyOthersWrong: [
+      "Document AI is designed for processing documents, not ingesting live or structured data.",
+      "Gemini Advanced enhances productivity but doesn't handle raw data ingestion.",
+      "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) supports model exploration, not ingestion of diverse data formats.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q91",
+    sectionId: "business-strategies",
+    topicId: "data-quality",
+    question:
+      "A data scientist at a telecommunications company is building a classifier to detect customer intent from email messages. They are working with a dataset of messages that have each been manually assigned a tag like 'Service Cancellation,' 'New Account Setup,' or 'Plan Upgrade.' What type of data are they using?",
+    options: [
+      "Semi-structured data",
+      "Unsupervised data",
+      "Synthetic data",
+      "Labeled data"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Labeled data refers to datasets that include input-output pairs, where each data point is annotated with the correct category or value. This is essential for training supervised learning models to learn accurate predictions.",
+    whyOthersWrong: [
+      "Semi-structured data includes formats like JSON or XML that have some organization but aren't fully tabular or relational; the focus here is on labeled classification.",
+      "Unsupervised data lacks labels entirely, which disqualifies it for use in supervised categorization tasks.",
+      "Synthetic data is artificially generated and may or may not be labeled; it doesn't describe manually tagged historical data.",
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q92",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "A financial services company is deploying a generative AI model to assist with customer onboarding and wants to reduce the risk of prompt injection attacks and unauthorized data exposure. Which Google-recommended security strategy should they implement to protect their AI systems end-to-end?",
+    options: [
+      "Store model training data in a shared local spreadsheet for quick team access",
+      "Disable all IAM roles to avoid complex misconfiguration issues",
+      "Adopt the Secure AI Framework to embed end-to-end AI protections",
+      "Rely solely on rate limiting to mitigate prompt manipulation attacks"
+    ],
+    correctIndex: 2,
+    explanation:
+      "SAIF provides a structured framework for securing AI systems across the model lifecycle—from data handling and training to deployment and monitoring. It ensures proactive defenses against common threats like model manipulation, prompt injection, and data leakage.",
+    whyOthersWrong: [
+      "Spreadsheets lack the necessary scalability, governance, and security controls required for managing sensitive training data.",
+      "Disabling IAM roles entirely removes all access control, introducing serious security risks instead of preventing them.",
+      "Rate limiting alone cannot defend against nuanced AI-specific attacks like model exfiltration or adversarial prompts.",
+    ],
+    difficulty: "hard",
+  },
+  {
+    id: "q93",
+    sectionId: "fundamentals",
+    topicId: "agents-applications",
+    question:
+      "An AI engineer at an edtech company is developing interactive 3D avatars for a virtual classroom. These avatars use facial expressions, voice inflection, and body language to engage with learners in real-time, responding contextually to questions and comments. What type of agent is being implemented?",
+    options: [
+      "Workflow automation agent",
+      "Creative generation agent",
+      "Conversational agent",
+      "Scheduling optimization agent"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Conversational agents are designed to interact with users in natural ways—using speech, text, or gestures—and are often used in environments like virtual assistants, chatbots, or immersive digital experiences. They focus on engaging in human-like dialogue and responses.",
+    whyOthersWrong: [
+      "Workflow automation agents are focused on handling repetitive business tasks and orchestrating backend processes, not human-like communication.",
+      "Creative generation agents are used for tasks like generating images, music, or stories—not conversational interaction.",
+      "Scheduling optimization agents are built for solving time or resource allocation challenges and do not simulate natural interaction.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q94",
+    sectionId: "google-cloud-offerings",
+    topicId: "grounding-rag",
+    question:
+      "A system administrator is helping the HR department build an AI assistant that can answer questions about HR policies, PTO rules, and remote work procedures. These documents are frequently updated and stored in Google Cloud Storage. What is the main advantage of using RAG APIs for this use case?",
+    options: [
+      "They automatically group similar employee questions to reduce duplicate chatbot responses.",
+      "They allow the team to analyze user behavior and adjust the chatbot's personality settings.",
+      "They let the model retrieve up-to-date, relevant facts from policy documents in real time.",
+      "They fine-tune the model weights using internal docs to generate personalized summaries."
+    ],
+    correctIndex: 2,
+    explanation:
+      "RAG (Retrieval-Augmented Generation) APIs let the AI assistant dynamically retrieve content from source documents at inference time. This ensures responses are based on the latest HR policies without requiring model retraining whenever documents change.",
+    whyOthersWrong: [
+      "Grouping questions is a post-processing or analytics feature, not a core function of RAG.",
+      "Personality tuning is related to prompt design or model parameters, not retrieval.",
+      "Fine-tuning is a separate and more resource-intensive process than using RAG for live document access.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q95",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A regional healthcare organization with limited technical staff wants to integrate AI into their patient support system. They hope to leverage AI capabilities without hiring a team of machine learning engineers. How does Google Cloud support such organizations in adopting AI?",
+    options: [
+      "By offering a unified platform with low-code tools, pre-trained models, and APIs",
+      "By requiring teams to manually fine-tune foundation models in Python notebooks",
+      "By offering an on-premises AI infrastructure package with custom GPU clusters",
+      "By limiting AI access to certified developers with deep MLOps experience"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Google Cloud democratizes AI by offering platforms like Vertex AI (Gemini Enterprise Agent Platform) and tools such as Model Garden, PaLM API, and Generative AI Studio. These solutions allow users—regardless of technical background—to build, test, and deploy AI-powered applications through accessible interfaces, pre-built models, and minimal coding.",
+    whyOthersWrong: [
+      "While advanced users can fine-tune models manually, this is not required for adopting AI through Google Cloud's democratized tooling.",
+      "On-premises infrastructure does not align with Google Cloud's focus on scalable, cloud-native AI services.",
+      "Google Cloud encourages broader participation in AI and does not restrict access to users with formal ML certifications.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q96",
+    sectionId: "improve-output",
+    topicId: "grounding-rag",
+    question:
+      "A data engineer is building a chatbot for an insurance provider that needs to respond to customer questions using only verified documents like policy manuals and claims guidelines stored in Google Cloud. What approach ensures the responses stay aligned with official content?",
+    options: [
+      "Increase the sampling temperature to generate more expressive answers.",
+      "Use one-shot prompting to structure responses based on example queries.",
+      "Tune the prompt length to prioritize policy-related keywords.",
+      "Use grounding to reference the company's official documents during generation."
+    ],
+    correctIndex: 3,
+    explanation:
+      "Grounding allows a generative AI model to pull from specific, trusted sources—such as internal documentation—ensuring outputs remain accurate and aligned with company policies. This avoids hallucinations and keeps responses compliant.",
+    whyOthersWrong: [
+      "Increasing temperature affects randomness, not content source.",
+      "One-shot prompting improves structure or tone but doesn't guarantee factual grounding.",
+      "Tuning prompt length or keyword priority does not restrict the source of information used in generation.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q97",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "A university admissions office deploys a generative AI tool to prioritize student applications, but reviewers find that qualified applicants are being rejected with no clear explanation. How should the team address this issue?",
+    options: [
+      "Increase the model's output length to include reasoning details.",
+      "Apply prompt chaining to walk through the review logic step-by-step.",
+      "Implement explainable gen AI policies to improve model transparency.",
+      "Retrain the model using student feedback from prior admission cycles."
+    ],
+    correctIndex: 2,
+    explanation:
+      "Explainable gen AI practices ensure that stakeholders understand how AI models make decisions, especially in high-impact domains like hiring or admissions. This builds trust, identifies bias, and supports regulatory compliance.",
+    whyOthersWrong: [
+      "Output length affects response size but not the interpretability of decisions.",
+      "Prompt chaining structures logical steps but does not guarantee transparency in complex ranking systems.",
+      "Retraining may help performance but doesn't inherently address explainability or fairness.",
+    ],
+    difficulty: "hard",
+  },
+  {
+    id: "q98",
+    sectionId: "google-cloud-offerings",
+    topicId: "grounding-rag",
+    question:
+      "A retail chain wants to help employees and customers find inventory details and product specs faster across their website and internal systems. Which Google Cloud gen AI solution best supports this?",
+    options: [
+      "Gemini for Google Workspace (Productivity & office AI)",
+      "Vertex AI Translation API (Multilingual text translation)",
+      "Pre-built RAG with Vertex AI Search (Enterprise search)",
+      "Cloud Vision API (Pre-trained image labeling & OCR)"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Pre-built retrieval-augmented generation (RAG) with Vertex AI Search (Agent Search on Gemini Enterprise Agent Platform) enhances search capabilities by grounding responses in structured and unstructured business data, improving relevance for both internal and customer queries. It's ideal for dynamic product catalogs or large knowledge bases.",
+    whyOthersWrong: [
+      "Gemini for Workspace enhances productivity tools, not search capabilities.",
+      "Vertex AI (Gemini Enterprise Agent Platform) Translation API translates content but doesn't improve search relevance.",
+      "Cloud Vision API analyzes images, not text or search queries.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q99",
+    sectionId: "improve-output",
+    topicId: "grounding-rag",
+    question:
+      "A publishing startup is building a gen AI tool to summarize tech blogs and news from across the web in real time. What solution should they use to ensure summaries are timely and accurate?",
+    options: [
+      "Gemini Advanced with Gems",
+      "Vertex AI Model Garden (Gemini Enterprise Agent Platform Model Garden)",
+      "Grounding with Google Search",
+      "AutoML Tables"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Grounding with Google Search allows the model to access live, high-quality, and relevant information from across the web, making it ideal for generating accurate summaries of rapidly evolving content like blogs and news articles.",
+    whyOthersWrong: [
+      "Gemini Advanced focuses on productivity tasks, not live information grounding.",
+      "Model Garden offers pre-trained models but not real-time data access.",
+      "AutoML Tables is designed for tabular data, not text summarization or search.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q100",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A financial services company wants to empower its internal compliance analysts by giving them access to scattered regulatory documents, training materials, and internal policy updates. They need an AI-driven tool that helps them interact with these resources through natural language and custom workflows. What should they use?",
+    options: [
+      "Looker Studio",
+      "Google Cloud Agentspace",
+      "Vertex AI Model Garden (Gemini Enterprise Agent Platform Model Garden)",
+      "Gemma"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Agentspace enables organizations to build AI agents that integrate with enterprise systems and data sources, helping employees access and interact with internal information easily using natural language. This improves productivity by turning scattered knowledge into actionable insights.",
+    whyOthersWrong: [
+      "Looker Studio is a BI and visualization tool used to create dashboards, not AI-powered agents or conversational access to data.",
+      "Vertex AI Model Garden (Gemini Enterprise Agent Platform Model Garden) is a model hub for selecting, testing, and fine-tuning models but doesn't provide custom agent interaction with enterprise data.",
+      "Gemma is a family of lightweight open models for text generation, but it does not provide orchestration or enterprise integration features like Agentspace.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q101",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A data analyst at a financial services firm is preparing a market insights report based on hundreds of internal whitepapers, investor presentations, and competitor analyses. They need an AI-powered tool that can extract summaries, draw links across content, and help structure key takeaways for presentation. What should the analyst use?",
+    options: [
+      "Gemini for Google Chat",
+      "NotebookLM",
+      "Vertex AI (Gemini Enterprise Agent Platform) Agent Builder",
+      "Document AI"
+    ],
+    correctIndex: 1,
+    explanation:
+      "NotebookLM is designed to help users synthesize, organize, and generate insights from large volumes of source documents. It allows analysts to upload files, ask questions about them, and automatically generate summaries and connections across documents—making it ideal for research-heavy tasks.",
+    whyOthersWrong: [
+      "Gemini for Google Chat enhances productivity in chat environments but lacks the document-centric research capability of NotebookLM.",
+      "Vertex AI (Gemini Enterprise Agent Platform) Agent Builder is intended for building conversational agents and not primarily for research synthesis.",
+      "Document AI focuses on structured document processing like form parsing and OCR, not contextual synthesis and insight generation.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q102",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "An IT administrator at a global electronics firm is leading a project to introduce generative AI to automate product documentation and internal workflows. What should the company prioritize to ensure employees adapt successfully to this AI-driven transformation?",
+    options: [
+      "Develop a comprehensive change management and training plan",
+      "Expect all departments to adjust naturally without formal onboarding",
+      "Roll out the tool silently and rely on users to self-learn its features",
+      "Focus solely on API integration and skip team-level communication"
+    ],
+    correctIndex: 0,
+    explanation:
+      "A structured change management and training plan ensures employees are equipped to adopt the technology confidently and productively. This approach includes stakeholder communication, skills development, support systems, and ongoing feedback, all of which contribute to sustainable adoption.",
+    whyOthersWrong: [
+      "Assuming organic understanding undermines readiness and slows productivity gains.",
+      "Silent implementation leads to confusion, resistance, or misapplication of the new tools.",
+      "Overlooking the human impact of tech integration can result in failed adoption despite technical success.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q103",
+    sectionId: "business-strategies",
+    topicId: "cost-optimization",
+    question:
+      "An AI project manager at a digital publishing company has deployed a generative AI tool to help editors generate article summaries faster. According to Google Cloud-recommended best practices, how should the team assess the effectiveness of this deployment?",
+    options: [
+      "Track how often editors interact with the tool, regardless of result quality",
+      "Measure system infrastructure metrics like API latency and service availability",
+      "Compare the solution's performance against predefined business metrics and KPIs",
+      "Measure only system metrics like latency and availability"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Evaluating the impact of a generative AI solution requires tying performance to clear business goals, such as reduced editorial time, increased publishing frequency, or content engagement metrics. This ensures the solution is delivering measurable value aligned with organizational objectives.",
+    whyOthersWrong: [
+      "Measuring usage without evaluating outcomes does not reflect the real impact or effectiveness of the AI tool.",
+      "Assuming success without data can lead to biased or incorrect conclusions, undermining decision-making.",
+      "Technical metrics are important for infrastructure, but alone they don't indicate the business value or effectiveness of the AI solution.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q104",
+    sectionId: "improve-output",
+    topicId: "grounding-rag",
+    question:
+      "A government agency is deploying an AI chatbot to provide up-to-date information about policies and legal procedures. The LLM used has a knowledge cutoff and sometimes returns outdated answers. How can the agency solve this?",
+    options: [
+      "RAG automatically filters sensitive PII content from model outputs.",
+      "RAG lets the model retrieve current facts from external sources.",
+      "RAG enforces strict JSON formatting using zero-shot prompting.",
+      "RAG boosts creativity by sampling from earlier chat threads."
+    ],
+    correctIndex: 1,
+    explanation:
+      "Retrieval-augmented generation enables an LLM to access and incorporate external knowledge sources into its responses, allowing it to bypass its built-in knowledge cutoff and avoid hallucinations from outdated data. This is essential when up-to-date accuracy is required.",
+    whyOthersWrong: [
+      "Content filtering involves safety settings, not retrieval methods.",
+      "Zero-shot prompting helps with few-data scenarios but doesn't provide fresh knowledge.",
+      "Sampling from past conversations doesn't address outdated knowledge.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q105",
+    sectionId: "google-cloud-offerings",
+    topicId: "grounding-rag",
+    question:
+      "A human resources team is launching an AI assistant to answer employee questions about benefits and leave policies, which are stored in Google Cloud Storage and updated weekly. What is the main benefit of using RAG APIs?",
+    options: [
+      "They fine-tune the model using employee chat logs and behavior.",
+      "They let the model retrieve current facts directly from source docs.",
+      "They generate visual dashboards of employee policy usage trends.",
+      "They convert unstructured PDFs into relational tables for SQL."
+    ],
+    correctIndex: 1,
+    explanation:
+      "RAG APIs enhance generative AI by retrieving real-time information from external or internal data sources, like frequently updated policy documents. This ensures that answers reflect the most recent content without retraining the model.",
+    whyOthersWrong: [
+      "Fine-tuning uses labeled datasets and is different from retrieval-based approaches.",
+      "Dashboards require analytics tools, not RAG APIs.",
+      "Converting PDFs into structured tables is handled by tools like Document AI, not RAG APIs.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q106",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "An enterprise software company with global development hubs wants to unify how team members access design documents, technical wikis, and support playbooks. What is a key benefit of using Google Agentspace?",
+    options: [
+      "Real-time network traffic analysis across office locations.",
+      "Automated approval workflows for engineering change requests.",
+      "Integration with third-party auditing software for process monitoring.",
+      "Seamless knowledge sharing and collaboration across internal systems."
+    ],
+    correctIndex: 3,
+    explanation:
+      "Google Agentspace enables teams to create AI-powered agents that unify access to internal knowledge sources, allowing users to retrieve and interact with information naturally. This breaks down knowledge silos and enhances collaboration across departments and geographies.",
+    whyOthersWrong: [
+      "Network monitoring is handled by infrastructure and security tools, not Agentspace.",
+      "Approval workflows may be built using other Google Cloud tools but aren't a primary use case for Agentspace.",
+      "Auditing software integration is unrelated to the core purpose of Agentspace.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q107",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "An AI engineer at a retail chain wants to build a generative AI agent that can check current stock levels from a Cloud SQL database and respond to supply chain queries. What is the most cost-effective solution for live data access?",
+    options: [
+      "Train a large foundation model using AutoML with historical inventory logs.",
+      "Use Gemini Advanced to manually look up stock levels through chat prompts.",
+      "Connect Vertex AI agents directly to live Google Cloud SQL databases.",
+      "Fine-tune a custom model periodically with JSON snapshots of inventory."
+    ],
+    correctIndex: 2,
+    explanation:
+      "Connecting Vertex AI (Gemini Enterprise Agent Platform) agents with Google Cloud databases allows real-time access to inventory without expensive fine-tuning. This setup is cost-effective and scalable, enabling the agent to retrieve and act on live data instantly.",
+    whyOthersWrong: [
+      "AutoML training is more expensive and unnecessary when real-time data access is needed.",
+      "Gemini Advanced is not designed for direct integration with cloud databases.",
+      "Fine-tuning on static files won't support live, dynamic queries required for inventory tracking.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q108",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "A cloud architect at a global logistics firm is tasked with integrating generative AI into internal applications but wants to avoid vendor lock-in and retain flexibility to switch between models and tools over time. What core feature of Google Cloud addresses this requirement?",
+    options: [
+      "Google Cloud's emphasis on an open approach within its AI offerings.",
+      "Google Cloud's use of pre-trained agents only within Workspace environments.",
+      "Google Cloud's use of pre-trained agents integrated within Workspace environments.",
+      "Google Cloud's focus on bundling AI features exclusively with managed databases."
+    ],
+    correctIndex: 0,
+    explanation:
+      "Google Cloud promotes openness by supporting multiple foundation models, integration with open-source tools, and the flexibility to deploy or connect third-party services. This open strategy helps organizations avoid vendor lock-in while scaling AI initiatives.",
+    whyOthersWrong: [
+      "Workspace integrations are useful but don't reflect the broader open model ecosystem.",
+      "Proprietary-only models reduce flexibility and contradict an open ecosystem strategy.",
+      "AI services in Google Cloud are not restricted to database-related use cases or bundles.",
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q109",
+    sectionId: "fundamentals",
+    topicId: "introduction",
+    question:
+      "A CEO is hesitant to invest in generative AI because they believe it is merely a technology for building customer service chatbots. Which of the following examples best demonstrates to executive leadership that generative AI offers far greater strategic capabilities for their business?",
+    options: [
+      "Counting daily website visitors and graphing their geographic IP locations.",
+      "Scheduling team calendar invites and generating recurring meeting reminders.",
+      "Creating 3D product prototypes from text and generating synthetic test data.",
+      "Providing scripted, generic canned responses to incoming email tickets."
+    ],
+    correctIndex: 2,
+    explanation:
+      "Generative AI extends far beyond simple conversational chatbots. High-value enterprise applications include synthetic multimodal prototyping (such as photorealistic imagery generated by Imagen from concept descriptions), code generation and refactoring, document synthesis, and automated business workflows.",
+    whyOthersWrong: [
+      "Counting website visitors and graphing IP locations is traditional descriptive web analytics, not generative AI.",
+      "Scheduling team calendar invites is basic productivity automation, not generative content creation.",
+      "Scripted canned responses are traditional static customer support templates, which reinforce the CEO's chatbot misconception."
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q110",
+    sectionId: "business-strategies",
+    topicId: "business-roi",
+    question:
+      "What is the officially recommended organizational approach for enterprises to effectively implement generative AI across their operations?",
+    options: [
+      "A top-down executive mandate instructing all departments to deploy standardized AI tools immediately.",
+      "A bottom-up innovation model where engineering teams build isolated prototypes without oversight.",
+      "Combine a top-down strategic vision from leadership with bottom-up input and use-case discovery from frontline teams.",
+      "Outsourcing all generative AI strategy and operational workflows to third-party consulting vendors."
+    ],
+    correctIndex: 2,
+    explanation:
+      "Google Cloud recommends combining a top-down strategic vision (executive alignment, governance, risk management, and resource allocation) with bottom-up input from frontline teams and mid-level managers who understand practical operational bottlenecks.",
+    whyOthersWrong: [
+      "Pure top-down strategies often produce disconnected solutions that fail to solve authentic daily operational friction.",
+      "Pure bottom-up experimentation without leadership governance leads to fragmented tools, duplicated effort, and compliance risks.",
+      "Chasing market hype without business alignment leads to wasted capital and poorly scoped implementations."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q111",
+    sectionId: "business-strategies",
+    topicId: "business-roi",
+    question:
+      "When formulating an enterprise generative AI adoption roadmap, why is it critical for mid-level managers and individual contributors to be actively involved in discovering and prioritizing use cases?",
+    options: [
+      "They have limited understanding of daily operations and provide an external perspective.",
+      "Their proximity to daily workflows helps identify real friction points and high-value uses.",
+      "They should be tasked solely with managing low-level GPU hardware provisioning and networking.",
+      "They ensure that generative AI models operate autonomously with minimal human review."
+    ],
+    correctIndex: 1,
+    explanation:
+      "Mid-level managers and individual contributors work directly within operational processes. Their hands-on proximity enables them to pinpoint repetitive friction points, bottlenecks, and high-impact automation opportunities that executive leadership cannot observe from a high level.",
+    whyOthersWrong: [
+      "Mid-level managers have deep, intimate understanding of daily operations rather than limited knowledge.",
+      "Business and domain leaders should drive business value identification, not be relegated solely to low-level hardware provisioning.",
+      "AI systems in business always require human oversight (Human-in-the-Loop) rather than unsupervised autonomy."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q112",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "An AI engineering team is developing an intelligent customer support assistant. What two essential capabilities distinguish an autonomous AI agent from a standalone large language model (LLM)?",
+    options: [
+      "Natural language fluency and the ability to process long text inputs.",
+      "An iterative reasoning loop and the ability to use external tools.",
+      "Relying on proprietary closed datasets and static if-then rules.",
+      "The ability to train on unlabeled data without requiring hyperparameter tuning."
+    ],
+    correctIndex: 1,
+    explanation:
+      "Standalone LLMs are passive next-token predictors that answer prompts in a single turn. AI agents are distinguished by: 1) an iterative reasoning loop (Observe -> Reason -> Act -> Evaluate), and 2) the ability to invoke external tools (APIs, databases, and code execution) to accomplish real-world tasks.",
+    whyOthersWrong: [
+      "Natural language fluency and long input processing are standard features of base LLMs, not distinguishing traits of agents.",
+      "AI agents are dynamic and tool-augmented; they do not rely on static if-then rule engines or closed datasets alone.",
+      "Pre-training on unlabeled data is a fundamental property of all foundation models, not a unique agent differentiator."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q113",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "Which of the following best describes the function and purpose of a 'reasoning loop' within an enterprise generative AI agent?",
+    options: [
+      "It enforces a static prompt template that prevents the agent from calling APIs.",
+      "It restricts the agent to one-word answers to minimize token consumption.",
+      "It guides the agent to observe state, evaluate goals, act with tools, and review.",
+      "It automates continuous model re-training on new user queries in real time."
+    ],
+    correctIndex: 2,
+    explanation:
+      "The reasoning loop is the cognitive framework that allows an AI agent to tackle complex, multi-step tasks. It iteratively observes user input and tool outputs, reasons about what intermediate step is needed to reach the goal, executes an action (like calling an API), and evaluates the outcome until the objective is completed.",
+    whyOthersWrong: [
+      "A reasoning loop enables dynamic tool calling rather than preventing it with hardcoded static templates.",
+      "Reasoning loops enable comprehensive multi-step task resolution rather than restricting outputs to one-word answers.",
+      "The reasoning loop operates at inference time in memory; it does not alter or retrain the model weights in real time."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q114",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "You are configuring a custom AI agent on Google Cloud Vertex AI (Gemini Enterprise Agent Platform). The agent needs to call an external shipping carrier's REST API to retrieve real-time tracking numbers and generate return labels. Which category of agent tool should you configure?",
+    options: [
+      "Extensions",
+      "Functions",
+      "Data stores",
+      "Plugins"
+    ],
+    correctIndex: 0,
+    explanation:
+      "In Google Cloud's AI agent architecture, Extensions are the specific tool type that connects agents directly to external services and third-party systems via REST APIs.",
+    whyOthersWrong: [
+      "Functions define client-side executable logic and specific tasks handled in code.",
+      "Data stores provide access to internal knowledge bases and document search repositories.",
+      "Plugins bundle composite modular capabilities, skills, and multi-tool integrations."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q115",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "You are developing an AI agent on Vertex AI (Gemini Enterprise Agent Platform) and need to enable it to perform client-side computational calculations and trigger local transactional code routines. Which category of agent tool is engineered for defining specific actions and tasks?",
+    options: [
+      "Extensions",
+      "Functions",
+      "Data stores",
+      "Plugins"
+    ],
+    correctIndex: 1,
+    explanation:
+      "In Google Cloud's agent tooling framework, Functions enable you to define specific executable actions or tasks that run on the client application or in serverless code routines.",
+    whyOthersWrong: [
+      "Extensions connect agents to external third-party services via REST APIs.",
+      "Data stores supply grounded document context from private knowledge repositories.",
+      "Plugins provide packaged collections of tools and skills."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q116",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "When architecting a Retrieval-Augmented Generation (RAG) agent on Google Cloud, which agent component provides the model with direct access to private corporate repositories, PDF policies, and unstructured knowledge?",
+    options: [
+      "Extensions",
+      "Functions",
+      "Data stores",
+      "Plugins"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Data stores are the agent tool component designed specifically to provide access to structured and unstructured corporate information, document repositories, and vector indexes for grounding responses.",
+    whyOthersWrong: [
+      "Extensions connect to external third-party REST APIs.",
+      "Functions represent executable programmatic action definitions.",
+      "Plugins bundle broader functional skill modules."
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q117",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "An organization wants to enhance an agent's capabilities by adding modular, pre-packaged suites of skills and third-party integrations. Which agent tool type provides this capability?",
+    options: [
+      "Plugins",
+      "Functions",
+      "Data stores",
+      "Extensions"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Plugins in Google Cloud agent architecture enable teams to add new modular skills, composite workflows, and third-party integrations as cohesive, reusable packages.",
+    whyOthersWrong: [
+      "Functions define individual client-side programmatic actions or tasks.",
+      "Data stores supply factual retrieval context from enterprise knowledge indexes.",
+      "Extensions connect to individual external REST endpoints."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q118",
+    sectionId: "improve-output",
+    topicId: "grounding-rag",
+    question:
+      "In a Retrieval-Augmented Generation (RAG) system, what discrete stage is responsible for searching and fetching relevant document chunks from an enterprise vector knowledge base based on the user's query?",
+    options: [
+      "Augmentation",
+      "Retrieval",
+      "Generation",
+      "Fine-tuning"
+    ],
+    correctIndex: 1,
+    explanation:
+      "The RAG workflow consists of 3 discrete stages: 1) Retrieval (finding and fetching relevant document chunks based on semantic similarity), 2) Augmentation (injecting the retrieved passages into the prompt context), and 3) Generation (synthesizing the final grounded response).",
+    whyOthersWrong: [
+      "Augmentation is inserting the retrieved context into the prompt before inference.",
+      "Generation is the synthesis step performed by the LLM to output natural language.",
+      "Fine-tuning alters model parameters and is not a stage of the RAG inference lifecycle."
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q119",
+    sectionId: "improve-output",
+    topicId: "grounding-rag",
+    question:
+      "In a Retrieval-Augmented Generation (RAG) pipeline, which stage specifically involves taking the fetched contextual documents and adding them into the prompt sent to the large language model?",
+    options: [
+      "Retrieval",
+      "Augmentation",
+      "Generation",
+      "Pre-training"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Augmentation is the middle stage of RAG where retrieved factual snippets, document excerpts, and metadata are injected into the prompt context window alongside the user's original query.",
+    whyOthersWrong: [
+      "Retrieval is the initial vector search phase that extracts chunks from the knowledge base.",
+      "Generation is the final phase where the LLM produces a fluent, grounded answer.",
+      "Pre-training is the foundational training phase of the base foundation model on broad web corpora."
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q120",
+    sectionId: "fundamentals",
+    topicId: "llm-basics",
+    question:
+      "Which of the following scenarios best illustrates the concept and architectural pattern of a 'multi-agent system' in enterprise generative AI?",
+    options: [
+      "A single foundation model configured with multiple system instructions and prompt prefixes.",
+      "A chatbot that utilizes multiple tools, such as an SQL database and a calculator, in one turn.",
+      "A system where multiple specialized AI agents collaborate toward a shared complex objective.",
+      "An AI model whose temperature parameter dynamically fluctuates depending on user sentiment."
+    ],
+    correctIndex: 2,
+    explanation:
+      "A multi-agent system consists of multiple discrete, specialized agents that communicate and collaborate to solve complex multi-faceted business tasks that exceed the scope of a single agent.",
+    whyOthersWrong: [
+      "A single model with prompt prefixes is single-agent prompt engineering, not a multi-agent system.",
+      "A single agent using multiple tools is standard tool calling within a single agent framework.",
+      "Dynamically adjusting temperature is sampling parameter optimization, not an agent architecture."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q121",
+    sectionId: "google-cloud-offerings",
+    topicId: "responsible-ai",
+    question:
+      "A global retail bank is building a Customer Experience (CX) virtual agent using Google Cloud. The leadership wants to ensure strict regulatory compliance and exact identity verification while maintaining conversational flexibility. What is the primary advantage of adopting a 'hybrid' approach that combines deterministic dialogue rules with generative AI?",
+    options: [
+      "It replaces live human escalation workflows across most customer channels.",
+      "It restricts the virtual agent to static scripts, removing natural dialogue.",
+      "It pairs deterministic compliance control with generative conversational flexibility.",
+      "It defers security validation checks to minimize infrastructure memory overhead."
+    ],
+    correctIndex: 2,
+    explanation:
+      "A hybrid CX agent combines deterministic rule engines (ensuring transactions, regulatory disclosures, and identity verification follow exact, auditable paths) with generative AI (providing fluid natural conversation, context synthesis, and handling complex or varied user phrasing).",
+    whyOthersWrong: [
+      "Hybrid agents do not eliminate human customer service professionals; human agents remain essential for escalation.",
+      "Hybrid agents specifically avoid rigid script-only limitations by incorporating generative models for natural conversational flexibility.",
+      "Hybrid architecture enforces robust security and governance; it never bypasses standards or eliminates memory requirements."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q122",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-overview",
+    question:
+      "Why is high-performance, high-throughput storage (such as Cloud Storage and Filestore) a critical architectural pillar for generative AI infrastructure on Google Cloud?",
+    options: [
+      "To provide an interactive graphical UI for non-technical business leaders.",
+      "To stream massive datasets to TPUs and GPUs without I/O bottlenecks.",
+      "To automate legal regulatory compliance approvals without human review.",
+      "To eliminate the need for parameter-efficient fine-tuning and vector search."
+    ],
+    correctIndex: 1,
+    explanation:
+      "Training foundational models and running large-scale multimodal inference requires streaming terabytes of data across distributed compute clusters. High-performance storage prevents I/O bottlenecks and keeps expensive TPU/GPU accelerators fully saturated with compute tasks.",
+    whyOthersWrong: [
+      "Storage systems provide file and block data access, not end-user graphical dashboards.",
+      "Storage infrastructure does not perform legal compliance checks; human legal review is required.",
+      "High-throughput storage does not eliminate the need for PEFT or vector search when domain customization is needed."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q123",
+    sectionId: "google-cloud-offerings",
+    topicId: "gemini-ecosystem",
+    question:
+      "A marketing specialist needs to create weekly blog posts, social media hooks, and technical whitepapers. They find themselves constantly re-explaining the required brand voice, formatting constraints, and target audience persona to Gemini in every new chat. Which capability should they use to streamline this repetitive workflow?",
+    options: [
+      "Gems in Gemini",
+      "Gemini in Security Command Center",
+      "BigQuery Studio SQL Queries",
+      "Vertex AI (Gemini Enterprise Agent Platform) Model Monitoring"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Gems are custom AI experts in Gemini that allow users to pre-define persistent instructions, personas, brand tones, and operational guidelines without writing code. This eliminates repetitive prompt setup for frequent specialized workflows.",
+    whyOthersWrong: [
+      "Security Command Center is a cloud security and threat detection platform.",
+      "BigQuery Studio is designed for SQL analytics, data warehousing, and tabular data transformation.",
+      "Vertex AI (Gemini Enterprise Agent Platform) Model Monitoring is an MLOps tool for detecting feature drift and prediction skew in production model endpoints."
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q124",
+    sectionId: "google-cloud-offerings",
+    topicId: "agents-applications",
+    question:
+      "A multinational enterprise is modernizing operations: (1) Marketing wants to quickly draft video storyboards from text prompts, (2) Engineering needs a central hub to discover and deploy both open-weight and proprietary foundation models, and (3) Autonomous internal agents must communicate across different frameworks with partner agents. Which combination of Google Cloud capabilities fits best?",
+    options: [
+      "Google Vids for video storyboarding; Model Garden for model discovery; Agent-to-Agent protocol for cross-framework collaboration",
+      "Vertex AI Agent Builder for video generation; BigQuery ML for model browsing; Model Garden for cross-framework agent networking",
+      "Google Vids for multi-agent routing; Cloud SQL for model discovery; Vertex AI Search for cross-framework agent communication",
+      "Model Garden for marketing video creation; Agent-to-Agent for fine-tuning; Google Vids for cross-framework agent security"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Google Vids is Workspace's AI-powered video creation app for storyboarding and drafting workplace videos from prompts. Vertex AI Model Garden (Gemini Enterprise Agent Platform Model Garden) is the centralized catalog for discovering, testing, and deploying first-party, open-weight, and partner models. The A2A (Agent-to-Agent) protocol enables independent agents built on different frameworks to discover capabilities and collaborate securely.",
+    whyOthersWrong: [
+      "BigQuery ML runs SQL-based tabular ML models rather than serving as a foundation model catalog, and Model Garden does not handle agent networking.",
+      "Google Vids is an end-user Workspace video app, not a multi-agent routing engine.",
+      "Model Garden discovers and deploys models (not video creation), and A2A is an agent interoperability protocol rather than a tuning method."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q125",
+    sectionId: "google-cloud-offerings",
+    topicId: "agents-applications",
+    question:
+      "An engineering team has built a multi-step customer support AI agent using an open-source framework and now needs a fully managed Google Cloud runtime to deploy, scale, and manage agent sessions and memory in production without managing Kubernetes clusters. Which service should they use?",
+    options: [
+      "Vertex AI Agent Engine (Agent Runtime on Gemini Enterprise Agent Platform)",
+      "Google AI Studio (Web-based prototyping sandbox with API keys)",
+      "Cloud Storage (Durable object storage for unstructured data files)",
+      "BigQuery ML (SQL-based machine learning in the data warehouse)"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Vertex AI Agent Engine (Agent Runtime on Gemini Enterprise Agent Platform) is a managed runtime environment designed to deploy, manage, and scale production AI agents with built-in session/memory management, evaluation, and enterprise security—without manual infrastructure orchestration.",
+    whyOthersWrong: [
+      "Google AI Studio is a lightweight web prototyping sandbox for individual developers, not a managed production agent runtime.",
+      "Cloud Storage is object storage for unstructured files, not an execution runtime for agents.",
+      "BigQuery ML is for training and running tabular ML models using SQL inside BigQuery."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q126",
+    sectionId: "business-strategies",
+    topicId: "responsible-ai",
+    question:
+      "An enterprise leadership team wants granular access control over who in the organization can view, deploy, and manage specific foundation models and generative AI resources on Google Cloud. Which Google Cloud service should they primarily configure for this governance?",
+    options: [
+      "Identity and Access Management (IAM)",
+      "Google AI Studio API Keys",
+      "Cloud Translation API",
+      "Vertex AI (Gemini Enterprise Agent Platform) Context Caching"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Identity and Access Management (IAM) provides centralized, granular role-based access control (RBAC) across Google Cloud projects and Vertex AI (Gemini Enterprise Agent Platform) resources, ensuring only authorized teams can deploy, invoke, or administer models.",
+    whyOthersWrong: [
+      "Google AI Studio API keys are designed for quick developer prototyping and lack enterprise-wide granular IAM governance.",
+      "Cloud Translation API translates text between languages and does not manage access control.",
+      "Context Caching optimizes token cost and latency for repeated prompts, not access governance."
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q127",
+    sectionId: "google-cloud-offerings",
+    topicId: "vertex-ai-studio",
+    question:
+      "A product team is prototyping a real-time voice and video customer assistant where users can speak naturally, interrupt mid-sentence, and share live camera feeds for troubleshooting. Which mode in Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) supports testing this low-latency bidirectional interaction?",
+    options: [
+      "Live mode",
+      "Batch mode",
+      "Labeling mode",
+      "SQL mode"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Live mode in Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform) leverages the Multimodal Live API to enable real-time, low-latency bidirectional streaming of audio, video, and text—including natural barge-in/interruptions.",
+    whyOthersWrong: [
+      "Batch Prediction is for asynchronous, high-volume offline processing where latency is not critical.",
+      "Data Labeling is for annotating training datasets, not real-time voice/video interaction.",
+      "BigQuery SQL is for querying structured relational datasets."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q128",
+    sectionId: "google-cloud-offerings",
+    topicId: "agent-builder",
+    question:
+      "A logistics company uses an internal procurement agent built on Google Cloud and wants it to securely negotiate shipping rates with an external carrier's autonomous agent built on a different vendor's framework. Which open standard/protocol addresses this cross-agent interoperability?",
+    options: [
+      "Agent-to-Agent (A2A) protocol",
+      "LoRA (Low-Rank Adaptation)",
+      "RLHF (Reinforcement Learning from Human Feedback)",
+      "Top-K Sampling"
+    ],
+    correctIndex: 0,
+    explanation:
+      "The Agent-to-Agent (A2A) protocol is an open standard championed by Google Cloud that enables independent AI agents across different frameworks, vendors, and clouds to discover each other's capabilities (via Agent Cards) and collaborate securely on multi-step tasks.",
+    whyOthersWrong: [
+      "LoRA is a parameter-efficient fine-tuning technique for adapting model weights.",
+      "RLHF is a training alignment technique using human preference feedback.",
+      "Top-K Sampling is an inference parameter that limits token selection to the K most likely next tokens."
+    ],
+    difficulty: "medium",
+  },
+  {
+    id: "q129",
+    sectionId: "google-cloud-offerings",
+    topicId: "engagement-suite",
+    question:
+      "A telecommunications company wants to analyze thousands of recorded customer support calls to automatically detect trending billing complaints, measure customer sentiment shifts, and flag potential compliance violations. Which Google Cloud Customer Engagement Suite capability is designed for this?",
+    options: [
+      "Conversational Insights (Contact Center Insights)",
+      "Imagen 3 (Photorealistic text-to-image model)",
+      "Gemini Nano (Lightweight on-device edge model)",
+      "Google Vids (Workspace AI video creation app)"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Conversational Insights (part of Google Cloud Customer Engagement Suite / CCAI) applies natural language understanding and generative AI analytics across recorded voice and chat interactions to surface call drivers, sentiment trends, and compliance risks.",
+    whyOthersWrong: [
+      "Imagen 3 is a text-to-image generation model.",
+      "Gemini Nano is a lightweight on-device model for mobile/edge hardware.",
+      "Google Vids is a Workspace app for creating workplace videos."
+    ],
+    difficulty: "easy",
+  },
+  {
+    id: "q130",
+    sectionId: "business-strategies",
+    topicId: "data-quality",
+    question:
+      "A healthcare analytics team needs to share patient records with an external AI research partner for model training. Regulations require that individuals can NEVER be re-identified from the shared dataset, even if combined with auxiliary external data. Which privacy technique must be applied?",
+    options: [
+      "Data Anonymization",
+      "Data Pseudonymization",
+      "Prompt Chaining",
+      "Context Caching"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Data Anonymization irreversibly alters or strips personal identifiers so that individuals cannot be re-identified by any party, even when cross-referenced with auxiliary datasets. By contrast, Data Pseudonymization replaces identifiers with tokens that can still be reversed using a separate decryption key.",
+    whyOthersWrong: [
+      "Data Pseudonymization allows authorized personnel with a separate key to re-identify individuals, which violates the strict requirement that re-identification must be impossible.",
+      "Prompt Chaining is a technique for breaking complex tasks into sequential LLM prompts.",
+      "Context Caching is a cost and latency optimization feature for reusing large prompt prefixes."
+    ],
+    difficulty: "medium",
+  },
+]
+
+export const GLOSSARY: { term: string; definition: string; category: string }[] = [
+  // Models
+  {
+    term: "Gemini",
+    definition: "Google's proprietary multimodal AI model family, accessed via API. Processes text, images, audio, and video.",
+    category: "Models",
+  },
+  { 
+    term: "Gemma", 
+    definition: "Google's open-weight model family, available for self-hosting and local deployment.", 
+    category: "Models" 
+  },
+  {
+    term: "Gemini Nano",
+    definition: "Google's most compact AI model designed for edge deployment on smartphones and embedded systems.",
+    category: "Models",
+  },
+  {
+    term: "Imagen",
+    definition: "Google's text-to-image generation model.",
+    category: "Models",
+  },
+  {
+    term: "Veo",
+    definition: "Google's video generation model.",
+    category: "Models",
+  },
+  // Techniques
+  {
+    term: "RAG",
+    definition: "Retrieval-Augmented Generation: pattern combining retrieval systems with generative models to provide current, accurate information.",
+    category: "Techniques",
+  },
+  {
+    term: "Grounding",
+    definition: "Connecting model responses to external, verifiable data sources for improved accuracy and reduced hallucinations.",
+    category: "Techniques",
+  },
+  {
+    term: "Fine-tuning",
+    definition: "Adapting a pre-trained model to specific tasks or domains with additional training on task-specific data.",
+    category: "Techniques",
+  },
+  {
+    term: "HITL",
+    definition: "Human-In-The-Loop: Incorporating human oversight and intervention in AI systems for quality assurance and accountability.",
+    category: "Techniques",
+  },
+  {
+    term: "Prompt Chaining",
+    definition: "Creating complex workflows where the output of one prompt becomes input for the next, enabling multi-step reasoning.",
+    category: "Techniques",
+  },
+  // Prompting
+  { 
+    term: "Zero-shot", 
+    definition: "Prompting without examples; model uses only instruction to complete the task.", 
+    category: "Prompting" 
+  },
+  {
+    term: "One-shot",
+    definition: "Prompting with a single example to demonstrate the desired format or behavior.",
+    category: "Prompting",
+  },
+  {
+    term: "Few-shot",
+    definition: "Prompting with multiple examples to demonstrate desired format, style, or behavior.",
+    category: "Prompting",
+  },
+  {
+    term: "Chain-of-thought",
+    definition: "Prompting technique that encourages step-by-step reasoning, improving accuracy on complex problems.",
+    category: "Prompting",
+  },
+  {
+    term: "Role Prompting",
+    definition: "Assigning a persona or role to the model to guide its response style and expertise.",
+    category: "Prompting",
+  },
+  {
+    term: "ReAct",
+    definition: "Reason + Act framework combining reasoning and action steps for dynamic problem-solving with tools.",
+    category: "Prompting",
+  },
+  {
+    term: "Metaprompting",
+    definition: "Dynamic, adaptable prompt creation and interpretation for flexible AI interactions.",
+    category: "Prompting",
+  },
+  // Parameters
+  {
+    term: "Temperature",
+    definition: "Parameter controlling output randomness; 0=deterministic, higher values=more creative/random.",
+    category: "Parameters",
+  },
+  {
+    term: "Top-P",
+    definition: "Nucleus sampling parameter that limits token selection to those with cumulative probability reaching P.",
+    category: "Parameters",
+  },
+  {
+    term: "Top-K",
+    definition: "Parameter limiting token selection to the K most probable options.",
+    category: "Parameters",
+  },
+  {
+    term: "Context window",
+    definition: "Maximum tokens (input+output) a model can process in one API call.",
+    category: "Parameters",
+  },
+  {
+    term: "Token",
+    definition: "The basic unit of text that models process; can be a word, subword, or character.",
+    category: "Parameters",
+  },
+  // Products
+  {
+    term: "Vertex AI (Gemini Enterprise Agent Platform)",
+    definition: "Google Cloud's unified ML platform including GenAI services, model training, and deployment.",
+    category: "Products",
+  },
+  { 
+    term: "Model Garden", 
+    definition: "Vertex AI (Gemini Enterprise Agent Platform) feature providing access to various AI models including Google and third-party models.", 
+    category: "Products" 
+  },
+  { 
+    term: "Agent Builder", 
+    definition: "Vertex AI (Gemini Enterprise Agent Platform) tool for building conversational AI agents with playbooks and external tools.", 
+    category: "Products" 
+  },
+  {
+    term: "Vertex AI Studio (Agent Studio on Gemini Enterprise Agent Platform)",
+    definition: "Enterprise prototyping interface for testing and developing with generative AI models in GCP.",
+    category: "Products",
+  },
+  {
+    term: "Google AI Studio",
+    definition: "Consumer-focused interface for quick prototyping with Gemini, usable without full GCP setup.",
+    category: "Products",
+  },
+  {
+    term: "Vertex AI (Gemini Enterprise Agent Platform) Pipelines",
+    definition: "Tool for orchestrating and automating ML workflows.",
+    category: "Products",
+  },
+  {
+    term: "Vertex AI (Gemini Enterprise Agent Platform) Feature Store",
+    definition: "Service for managing, sharing, and serving ML features consistently across training and inference.",
+    category: "Products",
+  },
+  {
+    term: "NotebookLM",
+    definition: "AI-first notebook grounded in your documents for research, summarization, and Q&A.",
+    category: "Products",
+  },
+  {
+    term: "Agentspace",
+    definition: "Centralized platform to manage AI agents using company data, acting as enterprise AI assistants.",
+    category: "Products",
+  },
+  // Training
+  {
+    term: "RLHF",
+    definition: "Reinforcement Learning from Human Feedback: training method using human preferences to align model behavior.",
+    category: "Training",
+  },
+  { 
+    term: "LoRA", 
+    definition: "Low-Rank Adaptation: parameter-efficient fine-tuning method reducing trainable parameters.", 
+    category: "Training" 
+  },
+  {
+    term: "Pre-training",
+    definition: "Initial training phase where a model learns from vast amounts of data before task-specific fine-tuning.",
+    category: "Training",
+  },
+  {
+    term: "Supervised Fine-tuning",
+    definition: "Adapting a model using labeled examples for specific tasks.",
+    category: "Training",
+  },
+  // Limitations
+  {
+    term: "Hallucination",
+    definition: "When a model generates plausible-sounding but incorrect or nonsensical information.",
+    category: "Limitations",
+  },
+  {
+    term: "Knowledge Cutoff",
+    definition: "The temporal limit of a model's training data; the model doesn't know events after this date.",
+    category: "Limitations",
+  },
+  {
+    term: "Data Bias",
+    definition: "Prejudices in training data that can cause unfair or discriminatory model outputs.",
+    category: "Limitations",
+  },
+  {
+    term: "Edge Cases",
+    definition: "Rare or unusual scenarios that can reveal model weaknesses and lead to errors.",
+    category: "Limitations",
+  },
+  // Responsible AI
+  {
+    term: "Fairness",
+    definition: "Ensuring AI systems treat all users and groups equitably without discrimination.",
+    category: "Responsible AI",
+  },
+  {
+    term: "Explainable AI",
+    definition: "Tools and techniques for understanding why a model made specific predictions or decisions.",
+    category: "Responsible AI",
+  },
+  {
+    term: "SAIF",
+    definition: "Secure AI Framework: Google's framework for building and maintaining secure AI systems.",
+    category: "Responsible AI",
+  },
+  {
+    term: "Transparency",
+    definition: "Making AI decision-making processes understandable and data handling practices clear.",
+    category: "Responsible AI",
+  },
+  {
+    term: "Accountability",
+    definition: "Clear responsibility for AI outputs and decisions, essential for high-stakes applications.",
+    category: "Responsible AI",
+  },
+  // Security
+  {
+    term: "Cloud DLP",
+    definition: "Data Loss Prevention: service for identifying and protecting sensitive data (PII).",
+    category: "Security",
+  },
+  {
+    term: "Data Poisoning",
+    definition: "Attack where malicious data is injected into training sets to corrupt model behavior.",
+    category: "Security",
+  },
+  {
+    term: "Prompt Injection",
+    definition: "Attack attempting to manipulate model behavior through malicious input prompts.",
+    category: "Security",
+  },
+  {
+    term: "Model Theft",
+    definition: "Unauthorized extraction or replication of a model's capabilities.",
+    category: "Security",
+  },
+  // Evaluation
+  {
+    term: "BLEU",
+    definition: "Automatic metric for evaluating machine-generated text against reference translations.",
+    category: "Evaluation",
+  },
+  {
+    term: "ROUGE",
+    definition: "Recall-Oriented metric for evaluating summaries against reference summaries.",
+    category: "Evaluation",
+  },
+  {
+    term: "Perplexity",
+    definition: "Metric measuring how well a model predicts text; lower is generally better.",
+    category: "Evaluation",
+  },
+  // Architecture
+  {
+    term: "Transformer",
+    definition: "The neural network architecture underlying most modern large language models.",
+    category: "Architecture",
+  },
+  {
+    term: "Multimodal",
+    definition: "Capability to process and generate multiple types of content: text, images, audio, video.",
+    category: "Architecture",
+  },
+  {
+    term: "Embedding",
+    definition: "Vector representation of data (text, images) that captures semantic meaning for similarity search.",
+    category: "Architecture",
+  },
+  {
+    term: "Vector Database",
+    definition: "Database optimized for storing and querying high-dimensional vectors used in semantic search and RAG.",
+    category: "Architecture",
+  },
+  {
+    term: "Gems",
+    definition: "Customized versions of Gemini created with natural language instructions to act as specialized subject matter experts or workflows.",
+    category: "Products",
+  },
+  {
+    term: "Gen AI Landscape Layers",
+    definition: "The 5 core tiers of generative AI architecture: 1. Infrastructure (TPUs/GPUs), 2. Models (Gemini/Gemma), 3. Platforms (Vertex AI (Gemini Enterprise Agent Platform)), 4. Agents (Agent Builder), 5. Applications (Workspace).",
+    category: "Architecture",
+  },
+  {
+    term: "Agent Search",
+    definition: "Enterprise search capability on Google Cloud's Agent Platform allowing agents to retrieve factual data from enterprise documents and public web.",
+    category: "Products",
+  },
+  {
+    term: "Data Anonymization",
+    definition: "The irreversible process of altering personal data so that individuals cannot be identified, mitigating privacy risks in AI training and prompts.",
+    category: "Responsible AI",
+  },
+  {
+    term: "Data Pseudonymization",
+    definition: "Replacing private identifiers with artificial pseudonyms, allowing data linkage under strict key management while preserving privacy.",
+    category: "Responsible AI",
+  },
+  {
+    term: "Agent Extensions",
+    definition: "Google Cloud agent tool type that enables agents to call external REST APIs and connect to third-party services.",
+    category: "Architecture",
+  },
+  {
+    term: "Agent Functions",
+    definition: "Google Cloud agent tool type that enables agents to define and execute client-side tasks, code routines, and computations.",
+    category: "Architecture",
+  },
+  {
+    term: "Agent Data Stores",
+    definition: "Google Cloud agent tool component providing access to unstructured and structured enterprise knowledge bases and vector indexes.",
+    category: "Architecture",
+  },
+  {
+    term: "Agent Plugins",
+    definition: "Google Cloud agent tool bundles that package new modular skills, composite workflows, and third-party capabilities.",
+    category: "Architecture",
+  },
+  {
+    term: "Agent Reasoning Loop",
+    definition: "The iterative cognitive cycle (Observe -> Reason -> Act -> Evaluate) that guides an autonomous agent through multi-step task resolution.",
+    category: "Architecture",
+  },
+  {
+    term: "RAG - Retrieval Stage",
+    definition: "The first stage of RAG: fetching relevant document chunks from knowledge bases based on semantic vector similarity to user query.",
+    category: "Techniques",
+  },
+  {
+    term: "RAG - Augmentation Stage",
+    definition: "The second stage of RAG: adding retrieved factual documents into the prompt context window before calling the language model.",
+    category: "Techniques",
+  },
+  {
+    term: "RAG - Generation Stage",
+    definition: "The third stage of RAG: the foundation model synthesizing a fluent natural language response grounded in the augmented context.",
+    category: "Techniques",
+  },
+  {
+    term: "Hybrid CX Agent",
+    definition: "Contact center architecture combining deterministic rule flows (for compliance and identity checks) with generative models (for flexible conversation).",
+    category: "Architecture",
+  },
+  {
+    term: "AI Hypercomputer",
+    definition: "Google Cloud's integrated supercomputing architecture combining custom Cloud TPUs, NVIDIA GPUs, Jupiter networking, and high-performance storage.",
+    category: "Infrastructure",
+  },
+]
